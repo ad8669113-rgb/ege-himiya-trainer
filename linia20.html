@@ -953,9 +953,10 @@ function resetAllProgress(){
   _completedBlocks20.clear();updateProgress20();
   Object.keys(CR).forEach(id=>{
     CR[id].queue=CR[id].tasks.map((_,i)=>i);
-    CR[id].done=new Set();CR[id].ready=false;CR[id].attempts={};CR[id].rep=0;
+    CR[id].done=new Set();CR[id].ready=false;CR[id].attempts={};CR[id].rep=0;CR[id].retryQueued=false;
     crRender(id);
   });
+  mqReset();s3Reset();s4Reset();crSave();
   const gd=document.getElementById('glory-overlay');if(gd)gd.style.display='none';
   closeMenu();
 }
@@ -1085,11 +1086,11 @@ function checkGlobalDone(){
   if(!CR['s6']||CR['s6'].queue.length||CR['s6'].ready)return;
   if(!CR['sAll']||CR['sAll'].queue.length||CR['sAll'].ready)return;
   // Флэш-карточки: расплавы, катод, анод
-  if(typeof _mqState==='undefined'||!_mqCards||!_mqCards.length||_mqState.queue.length)return;
-  if(typeof _mqs3State==='undefined'||!_mqs3Cards||!_mqs3Cards.length||_mqs3State.queue.length)return;
-  if(typeof _mqs4State==='undefined'||!_mqs4Cards||!_mqs4Cards.length||_mqs4State.queue.length)return;
+  if(typeof _mqState==='undefined'||!_mqState||!_mqCards||!_mqCards.length||_mqState.queue.length)return;
+  if(typeof _mqs3State==='undefined'||!_mqs3State||!_mqs3Cards||!_mqs3Cards.length||_mqs3State.queue.length)return;
+  if(typeof _mqs4State==='undefined'||!_mqs4State||!_mqs4Cards||!_mqs4Cards.length||_mqs4State.queue.length)return;
   const el=document.getElementById('glory-overlay');
-  if(el&&el.style.display!=='flex'){
+  if(el&&el.style.display!=='flex'&&!localStorage.getItem('linia20_glory_shown')){
     el.style.display='flex';
     try{localStorage.setItem('linia20_glory_shown','1');}catch(e){}
   }
@@ -1098,7 +1099,7 @@ function crSave(){
   try{
     const data={ts:Date.now(),state:{}};
     Object.entries(CR).forEach(([id,s])=>{
-      data.state[id]={queue:s.queue,done:[...s.done],ready:s.ready,attempts:s.attempts,rep:s.rep};
+      data.state[id]={queue:s.queue,done:[...s.done],ready:s.ready,attempts:s.attempts,rep:s.rep,retryQueued:s.retryQueued||false};
     });
     localStorage.setItem(LS_KEY,JSON.stringify(data));
   }catch(e){}
@@ -1132,12 +1133,13 @@ function crCheck(id){
     markToday();crSave();
   }else{
     s.attempts[taskIdx]=(s.attempts[taskIdx]||0)+1;
-    const isFirst=s.attempts[taskIdx]===1;
-    if(isFirst){s.rep++;s.queue.push(taskIdx);}
+    const isFirst=!s.retryQueued;
+    if(isFirst){s.retryQueued=true;s.rep++;s.queue.push(taskIdx);}
     inp.className='tr-match-inp err';
     fb.className='c-fb err';
     fb.textContent=isFirst?'✗ Неверно — задание добавлено в конец очереди':'✗ Неверно — попробуй ещё раз';
     setTimeout(function(){
+      if(s.ready||!inp.isConnected)return;
       inp.className='tr-match-inp';inp.value='';fb.textContent='';fb.className='c-fb';
       inp.focus({preventScroll:true});
     },1600);
@@ -1146,14 +1148,16 @@ function crCheck(id){
 }
 function crNext(id){
   const s=CR[id];
-  if(s.ready){s.queue.shift();s.ready=false;}
+  if(s.ready){s.queue.shift();s.ready=false;s.retryQueued=false;}
   crRender(id);crSave();
   setTimeout(()=>{const i=document.getElementById('ci-'+id);if(i)i.focus({preventScroll:true});},60);
 }
 function crReset(id){
+  localStorage.removeItem('linia20_glory_shown');
   const s=CR[id];
   s.queue=s.tasks.map((_,i)=>i);
-  s.done=new Set();s.ready=false;s.attempts={};s.rep=0;
+  s.done=new Set();s.ready=false;s.attempts={};s.rep=0;s.retryQueued=false;
+  _completedBlocks20.delete('l20_'+id);updateProgress20();
   crRender(id);crSave();
   setTimeout(()=>{const i=document.getElementById('ci-'+id);if(i)i.focus({preventScroll:true});},60);
 }
@@ -1161,7 +1165,7 @@ function crInit(id,tasks){
   const saved=crLoadSaved();
   const sv=saved&&saved[id];
   if(sv&&Array.isArray(sv.queue)){
-    CR[id]={tasks,queue:sv.queue,done:new Set(sv.done),ready:sv.ready||false,attempts:sv.attempts||{},rep:sv.rep||0};
+    CR[id]={tasks,queue:sv.queue,done:new Set(sv.done),ready:sv.ready||false,attempts:sv.attempts||{},rep:sv.rep||0,retryQueued:sv.retryQueued||false};
   }else{
     CR[id]={tasks,queue:tasks.map((_,i)=>i),done:new Set(),ready:false,attempts:{},rep:0};
   }
@@ -1268,10 +1272,9 @@ function updateProgress20(){
   if(sfill)sfill.style.width=pct+'%';
 }
 function _loadCompleted20(){
-  try{
-    const a=JSON.parse(localStorage.getItem('linia20_progress')||'[]');
-    a.forEach(id=>_completedBlocks20.add(id));
-  }catch(e){}
+  _completedBlocks20.clear();
+  for(const id of ['s6','sAll'])if(CR[id]&&!CR[id].queue.length&&!CR[id].ready)_completedBlocks20.add('l20_'+id);
+  for(const [id,state] of [['mq',window._mqState],['s3',window._mqs3State],['s4',window._mqs4State]])if(state&&!state.queue.length)_completedBlocks20.add('l20_'+id);
   updateProgress20();
 }
 
@@ -1645,12 +1648,11 @@ const _MQ_KEY='linia20_mq', _MQ_TTL=6*24*3600*1000;
 window._mqCards=null; window._mqState=null;
 
 function _normMelt(s){
-  return s.trim()
-    .toLowerCase()
+  return s.trim().toLowerCase()
     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>'0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
-    .replace(/[,+\-–—]/g,'')
-    .replace(/и/g,'')
-    .replace(/\s+/g,'');
+    .replace(/[↑↓]/g,'')
+    .split(/[\s,;+]+|(?<=\s)и(?=\s)/)
+    .filter(Boolean).filter(part=>part!=='и').sort().join('|');
 }
 function _mqShuffle(a){for(let i=a.length-1;i>0;i--){const j=0|Math.random()*(i+1);[a[i],a[j]]=[a[j],a[i]];}}
 function _mqSave(){try{localStorage.setItem(_MQ_KEY,JSON.stringify({..._mqState,ts:Date.now()}));}catch(e){}}
@@ -1671,7 +1673,7 @@ function _renderMQ(){
     if(typeof blockDone20==='function')blockDone20('l20_mq');
     checkGlobalDone();return;
   }
-  const idx=_mqState.queue[0],card=_mqCards[idx],done=total-_mqState.queue.length;
+  const idx=_mqState.queue[0],card=_mqCards[idx],done=_mqCards.length-new Set(_mqState.queue).size;
   const dots=_mqCards.slice(0,Math.min(total,30)).map((_,i)=>`<span class="mq-dot${i<done?' done':i===done?' curr':''}"></span>`).join('');
   wrap.innerHTML=`<div class="mq-card">
 <div class="mq-dots">${dots}</div>
@@ -1694,17 +1696,11 @@ function checkMQ(){
   const card=_mqCards[_mqState.queue[0]];
   const inp=document.getElementById('mq-inp');
   const raw=inp.value.trim();
-  if(!raw)return;
-  if(!/[ ,+и]/.test(raw)){
-    inp.style.borderColor='var(--red)';
-    inp.classList.add('mq-shake');
-    setTimeout(()=>{inp.style.borderColor='var(--border)';inp.classList.remove('mq-shake');},600);
-    return;
-  }
+  if(!raw||inp.disabled)return;
   const val=_normMelt(raw);
   inp.disabled=true;
   const norm=a=>_normMelt(a);
-  const correct=card.answers.some(a=>norm(a)===val);
+  const correct=card.answers.filter(a=>/[ ,+и]/.test(a)).some(a=>norm(a)===val);
   const fb=document.getElementById('mq-fb');
   const btns=document.getElementById('mq-btns');
   if(correct){
@@ -1717,8 +1713,8 @@ function checkMQ(){
   }else{
     const idx=_mqState.queue[0];
     _mqState.attempts[idx]=(_mqState.attempts[idx]||0)+1;
-    const isFirst=_mqState.attempts[idx]===1;
-    if(isFirst){_mqState.rep++;_mqState.queue.push(idx);}
+    const isFirst=!_mqState.retryQueued;
+    if(isFirst){_mqState.retryQueued=true;_mqState.rep++;_mqState.queue.push(idx);}
     _mqSave();
     inp.style.borderColor='var(--red)';
     inp.classList.add('mq-shake');
@@ -1734,8 +1730,8 @@ function checkMQ(){
     },1400);
   }
 }
-function mqNext(){_mqState.queue.shift();_mqSave();_renderMQ();}
-function mqReset(){try{localStorage.removeItem(_MQ_KEY);}catch(e){}const q=_mqCards.map((_,i)=>i);_mqShuffle(q);_mqState={queue:q,attempts:{},rep:0};_renderMQ();}
+function mqNext(){_mqState.queue.shift();_mqState.retryQueued=false;_mqSave();_renderMQ();}
+function mqReset(){localStorage.removeItem('linia20_glory_shown');try{localStorage.removeItem(_MQ_KEY);}catch(e){}const q=_mqCards.map((_,i)=>i);_mqShuffle(q);_mqState={queue:q,attempts:{},rep:0};_completedBlocks20.delete('l20_mq');updateProgress20();_renderMQ();}
 
 /* ── Melt Card Data ─────────────────────────────── */
 _mqCards=[
@@ -1783,7 +1779,7 @@ function _renderS3(){
     if(typeof blockDone20==='function')blockDone20('l20_s3');
     checkGlobalDone();return;
   }
-  const idx=_mqs3State.queue[0],card=_mqs3Cards[idx],done=total-_mqs3State.queue.length;
+  const idx=_mqs3State.queue[0],card=_mqs3Cards[idx],done=_mqs3Cards.length-new Set(_mqs3State.queue).size;
   const dots=_mqs3Cards.slice(0,Math.min(total,30)).map((_,i)=>`<span class="mq-dot${i<done?' done':i===done?' curr':''}"></span>`).join('');
   wrap.innerHTML=`<div class="mq-card">
 <div class="mq-dots">${dots}</div>
@@ -1806,12 +1802,7 @@ function checkS3(){
   const card=_mqs3Cards[_mqs3State.queue[0]];
   const inp=document.getElementById('s3-inp');
   const raw=inp.value.trim();
-  if(!raw)return;
-  if(card.multi&&!/[ ,+и]/.test(raw)){
-    inp.style.borderColor='var(--red)';inp.classList.add('mq-shake');
-    setTimeout(()=>{inp.style.borderColor='var(--border)';inp.classList.remove('mq-shake');},600);
-    return;
-  }
+  if(!raw||inp.disabled)return;
   inp.disabled=true;
   const val=_normMelt(raw);
   const correct=card.answers.some(a=>_normMelt(a)===val);
@@ -1826,8 +1817,8 @@ function checkS3(){
   }else{
     const idx=_mqs3State.queue[0];
     _mqs3State.attempts[idx]=(_mqs3State.attempts[idx]||0)+1;
-    const isFirst=_mqs3State.attempts[idx]===1;
-    if(isFirst){_mqs3State.rep++;_mqs3State.queue.push(idx);}
+    const isFirst=!_mqs3State.retryQueued;
+    if(isFirst){_mqs3State.retryQueued=true;_mqs3State.rep++;_mqs3State.queue.push(idx);}
     _s3Save();
     inp.style.borderColor='var(--red)';inp.classList.add('mq-shake');
     fb.style.display='block';
@@ -1835,8 +1826,8 @@ function checkS3(){
     setTimeout(()=>{inp.style.borderColor='var(--border)';inp.classList.remove('mq-shake');inp.value='';inp.disabled=false;fb.style.display='none';fb.innerHTML='';inp.focus();},1400);
   }
 }
-function s3Next(){_mqs3State.queue.shift();_s3Save();_renderS3();}
-function s3Reset(){try{localStorage.removeItem(_MQS3_KEY);}catch(e){}const q=_mqs3Cards.map((_,i)=>i);_mqShuffle(q);_mqs3State={queue:q,attempts:{},rep:0};_renderS3();}
+function s3Next(){_mqs3State.queue.shift();_mqs3State.retryQueued=false;_s3Save();_renderS3();}
+function s3Reset(){localStorage.removeItem('linia20_glory_shown');try{localStorage.removeItem(_MQS3_KEY);}catch(e){}const q=_mqs3Cards.map((_,i)=>i);_mqShuffle(q);_mqs3State={queue:q,attempts:{},rep:0};_completedBlocks20.delete('l20_s3');updateProgress20();_renderS3();}
 
 _mqs3Cards=[
   /* ── Активные металлы → только H₂ ── */
@@ -1890,7 +1881,7 @@ function _renderS4(){
     if(typeof blockDone20==='function')blockDone20('l20_s4');
     checkGlobalDone();return;
   }
-  const idx=_mqs4State.queue[0],card=_mqs4Cards[idx],done=total-_mqs4State.queue.length;
+  const idx=_mqs4State.queue[0],card=_mqs4Cards[idx],done=_mqs4Cards.length-new Set(_mqs4State.queue).size;
   const dots=_mqs4Cards.slice(0,Math.min(total,30)).map((_,i)=>`<span class="mq-dot${i<done?' done':i===done?' curr':''}"></span>`).join('');
   wrap.innerHTML=`<div class="mq-card">
 <div class="mq-dots">${dots}</div>
@@ -1913,12 +1904,7 @@ function checkS4(){
   const card=_mqs4Cards[_mqs4State.queue[0]];
   const inp=document.getElementById('s4-inp');
   const raw=inp.value.trim();
-  if(!raw)return;
-  if(card.multi&&!/[ ,+и]/.test(raw)){
-    inp.style.borderColor='var(--red)';inp.classList.add('mq-shake');
-    setTimeout(()=>{inp.style.borderColor='var(--border)';inp.classList.remove('mq-shake');},600);
-    return;
-  }
+  if(!raw||inp.disabled)return;
   inp.disabled=true;
   const val=_normMelt(raw);
   const correct=card.answers.some(a=>_normMelt(a)===val);
@@ -1933,8 +1919,8 @@ function checkS4(){
   }else{
     const idx=_mqs4State.queue[0];
     _mqs4State.attempts[idx]=(_mqs4State.attempts[idx]||0)+1;
-    const isFirst=_mqs4State.attempts[idx]===1;
-    if(isFirst){_mqs4State.rep++;_mqs4State.queue.push(idx);}
+    const isFirst=!_mqs4State.retryQueued;
+    if(isFirst){_mqs4State.retryQueued=true;_mqs4State.rep++;_mqs4State.queue.push(idx);}
     _s4Save();
     inp.style.borderColor='var(--red)';inp.classList.add('mq-shake');
     fb.style.display='block';
@@ -1942,8 +1928,8 @@ function checkS4(){
     setTimeout(()=>{inp.style.borderColor='var(--border)';inp.classList.remove('mq-shake');inp.value='';inp.disabled=false;fb.style.display='none';fb.innerHTML='';inp.focus();},1400);
   }
 }
-function s4Next(){_mqs4State.queue.shift();_s4Save();_renderS4();}
-function s4Reset(){try{localStorage.removeItem(_MQS4_KEY);}catch(e){}const q=_mqs4Cards.map((_,i)=>i);_mqShuffle(q);_mqs4State={queue:q,attempts:{},rep:0};_renderS4();}
+function s4Next(){_mqs4State.queue.shift();_mqs4State.retryQueued=false;_s4Save();_renderS4();}
+function s4Reset(){localStorage.removeItem('linia20_glory_shown');try{localStorage.removeItem(_MQS4_KEY);}catch(e){}const q=_mqs4Cards.map((_,i)=>i);_mqShuffle(q);_mqs4State={queue:q,attempts:{},rep:0};_completedBlocks20.delete('l20_s4');updateProgress20();_renderS4();}
 
 _mqs4Cards=[
   /* ── Галогениды → выделяется галоген ── */
