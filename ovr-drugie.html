@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОВР. Другие окислители — ЕГЭ Химия 2026–2027</title>
+    <style>
+        :root {
+            --p900: #2a2d1e;
+            --p800: #3a3e28;
+            --p700: #4a4e34;
+            --p600: #777b54;
+            --p500: #8e9369;
+            --p400: #a8ad85;
+            --p300: #c2c5a8;
+            --p200: #dce2d7;
+            --p100: #eaede6;
+            --p50: #f5f1e6;
+            --ink: #2a2d1e;
+            --ink2: #5a5e42;
+            --ink3: #8a8a6c;
+            --line: #dce2d7;
+            --white: #fff;
+            --green: #4a7c59;
+            --green-t: #e4ece3;
+            --green-d: #315c45;
+            --amber: #9a6b30;
+            --amber-t: #f5edd8;
+            --amber-d: #5a3a10;
+            --red: #914b42;
+            --red-t: #f3e5e1;
+            --red-d: #6b3832;
+            --orange: #b96832;
+            --orange-t: #f7e9dc;
+            --r: 12px;
+            --r-sm: 8px;
+            --r-lg: 20px;
+            --shadow: 0 1px 3px rgba(74,78,52,.06), 0 4px 16px rgba(74,78,52,.06);
+            --font: 'Segoe UI', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', 'Courier New', monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            padding: 76px 0 56px;
+            font-family: var(--font);
+            background-color: var(--p50);
+            background-image:
+                radial-gradient(ellipse 340px 260px at 8% 18%, rgba(119,123,84,.055) 0%, transparent 70%),
+                radial-gradient(ellipse 280px 200px at 92% 72%, rgba(185,104,50,.045) 0%, transparent 70%);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 17.5px;
+            font-weight: 500;
+        }
+        button, input { font: inherit; }
+        button { -webkit-tap-highlight-color: transparent; }
+        .prog-bar-wrap { position: fixed; inset: 0 0 auto; height: 3px; background: var(--p100); z-index: 1100; }
+        .prog-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--p600), var(--orange)); transition: width .1s; }
+        .topbar {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: min(calc(100% - 28px), 900px);
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 7px 10px;
+            border: 1px solid rgba(220,226,215,.9);
+            border-radius: 14px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 4px 20px rgba(74,78,52,.15);
+            backdrop-filter: blur(14px);
+        }
+        .tb-btn {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--p700);
+            cursor: pointer;
+        }
+        .tb-btn:hover { background: var(--p100); }
+        .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .tb-badge { font-family: var(--mono); font-size: 12px; letter-spacing: .6px; color: var(--p700); white-space: nowrap; }
+        .tb-progress { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--ink2); font-size: 12px; white-space: nowrap; }
+        .tb-progress-track { width: 92px; height: 5px; border-radius: 5px; overflow: hidden; background: var(--p100); }
+        .tb-progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--orange); transition: width .25s; }
+        .menu-overlay { position: fixed; inset: 0; z-index: 1190; background: rgba(42,45,30,.34); opacity: 0; visibility: hidden; transition: .2s; }
+        .menu-overlay.open { opacity: 1; visibility: visible; }
+        .menu-panel {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1200;
+            width: min(360px, 88vw);
+            padding: 24px 20px;
+            background: var(--white);
+            box-shadow: 8px 0 30px rgba(42,45,30,.16);
+            transform: translateX(-102%);
+            transition: transform .25s;
+        }
+        .menu-panel.open { transform: translateX(0); }
+        .menu-close { margin-left: auto; display: grid; }
+        .menu-title { margin: 20px 8px 16px; color: var(--p900); font-size: 22px; font-weight: 750; }
+        .menu-caption { margin: 0 8px 18px; color: var(--ink3); font-family: var(--mono); font-size: 12px; letter-spacing: .5px; }
+        .menu-item { display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 9px; color: var(--ink2); text-decoration: none; }
+        .menu-item:hover { background: var(--p100); color: var(--p900); }
+        .menu-num { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; background: var(--p600); color: white; font-family: var(--mono); font-size: 13px; }
+        .shell { max-width: none; margin: 0 auto; padding: 0 24px 70px; }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            margin: 0 -24px 42px;
+            padding: 52px 36px 44px;
+            background: linear-gradient(135deg, #3a3e28 0%, #6f6545 48%, #b96832 120%);
+        }
+        .hero::after {
+            content: 'K₂Cr₂O₇ · Cr⁺⁶ · Cr⁺³ · Cr⁺² · K₂CrO₄ · CrO₃ · ОВР · K₂Cr₂O₇ · Cr⁺⁶ · Cr⁺³ · Cr⁺² · K₂CrO₄ · CrO₃ · ОВР · K₂Cr₂O₇ · Cr⁺⁶ · Cr⁺³ · Cr⁺² · K₂CrO₄ · CrO₃ · ОВР · K₂Cr₂O₇ · Cr⁺⁶ · Cr⁺³ · Cr⁺²';
+            position: absolute;
+            inset: 0;
+            padding: 20px 28px;
+            color: rgba(255,255,255,.09);
+            font-family: var(--mono);
+            font-size: 14.5px;
+            line-height: 2.8;
+            letter-spacing: .25em;
+            word-break: break-all;
+            pointer-events: none;
+        }
+        .hero-tag { position: relative; z-index: 1; display: inline-flex; margin-bottom: 20px; padding: 4px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; background: rgba(255,255,255,.11); color: rgba(255,255,255,.84); font-family: var(--mono); font-size: 14px; letter-spacing: .4px; }
+        .hero h1 { position: relative; z-index: 1; max-width: 720px; margin-bottom: 16px; color: white; font-size: clamp(30px, 5vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+        .hero h1 em { color: #f4d4b8; font-style: normal; }
+        .hero-sub { position: relative; z-index: 1; max-width: 620px; margin-bottom: 26px; color: rgba(255,255,255,.77); font-size: 18px; line-height: 1.7; }
+        .hero-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+        .hero-chip { padding: 5px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.92); font-size: 15px; }
+        .hero-score{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:10px 20px 10px 12px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;text-align:left}
+        .hero-score b{width:46px;height:46px;border-radius:10px;background:#fff;color:var(--p800);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+        .hero-score span{font-size:16px;font-weight:700;line-height:1.35}
+        .section { margin-bottom: 46px; scroll-margin-top: 82px; }
+        .section-header { display: flex; align-items: center; gap: 14px; margin: -6px -8px 22px; padding: 8px; border-bottom: 2px solid var(--p200); border-radius: 10px; }
+        .section-num { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 10px; background: var(--p600); color: white; box-shadow: 0 2px 8px rgba(119,123,84,.35); font-family: var(--mono); font-size: 17.5px; font-weight: 700; }
+        .section-title { color: var(--p900); font-size: clamp(20px, 2.5vw, 25px); line-height: 1.25; }
+        h2.sub-title { display: flex; align-items: center; gap: 8px; margin: 30px 0 12px; color: var(--p700); font-size: 20px; line-height: 1.35; }
+        h2.sub-title::before { content: ''; width: 4px; height: 21px; flex: 0 0 4px; border-radius: 2px; background: var(--orange); }
+        h3.mini-title { margin: 18px 0 8px; font-size: 17px; }
+        p.body { margin-bottom: 14px; color: var(--ink2); font-size: 17px; line-height: 1.75; }
+        p.body strong { color: var(--ink); }
+        .box { margin: 14px 0; padding: 15px 18px; border-radius: var(--r-sm); font-size: 16.5px; line-height: 1.7; }
+        .box-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 16px; font-weight: 750; }
+        .box-info { border-left: 4px solid var(--p500); background: var(--p100); color: var(--p800); }
+        .box-warn { border-left: 4px solid var(--amber); background: var(--amber-t); color: var(--amber-d); }
+        .box ul, .box ol { margin: 6px 0; padding-left: 21px; }
+        .box li { margin: 5px 0; font-size: 16px; }
+        .tube { width: 21px; height: 21px; flex: 0 0 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+        .process-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); box-shadow: var(--shadow); }
+        .process-head { padding: 12px 17px; font-size: 18px; font-weight: 750; }
+        .process-card.oxidation .process-head { background: var(--green-t); color: var(--green-d); }
+        .process-card.reduction .process-head { background: var(--red-t); color: var(--red-d); }
+        .process-body { padding: 16px 18px; }
+        .process-role { margin-bottom: 10px; color: var(--ink2); font-size: 16px; }
+        .process-flow { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 14px 0; font-family: var(--mono); font-size: 16px; font-weight: 700; text-align: center; }
+        .process-flow .arrow { color: var(--orange); font-size: 23px; }
+        .half-reaction { padding: 10px 12px; border-radius: 7px; background: var(--p50); font-family: var(--mono); font-size: 15px; text-align: center; }
+        .process-note { margin-top: 10px; color: var(--ink2); font-size: 15px; }
+        .general-scheme { display: flex; align-items: stretch; justify-content: center; gap: 9px; margin: 16px 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); box-shadow: var(--shadow); }
+        .scheme-cell { flex: 1; display: grid; place-items: center; min-height: 74px; padding: 10px; border-radius: 8px; text-align: center; font-size: 15px; }
+        .scheme-cell.ox { background: var(--red-t); color: var(--red-d); }
+        .scheme-cell.red { background: var(--green-t); color: var(--green-d); }
+        .scheme-cell.result { background: var(--orange-t); color: var(--amber-d); }
+        .scheme-sign { align-self: center; color: var(--ink3); font-family: var(--mono); font-size: 22px; }
+        .so { font-family: var(--mono); white-space: nowrap; }
+        .calc-card { margin: 14px 0; padding: 18px 20px; border: 1px solid #e8cdaF; border-radius: var(--r); background: #fffaf4; box-shadow: var(--shadow); }
+        .calc-title { margin-bottom: 8px; color: var(--amber-d); font-weight: 750; }
+        .calc-formula { margin: 12px 0; color: var(--p900); font-family: var(--mono); font-size: clamp(16px, 2.8vw, 21px); line-height: 2; text-align: center; }
+        .calc-result { width: fit-content; margin: 10px auto 0; padding: 7px 18px; border-radius: 8px; background: var(--orange); color: white; font-family: var(--mono); font-size: 20px; font-weight: 750; }
+        .calc-note { color: var(--ink2); font-size: 15.5px; text-align: center; }
+        .cr-scale { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 16px 0; }
+        .cr-card { position: relative; overflow: hidden; border: 1.5px solid; border-radius: var(--r); background: var(--white); }
+        .cr-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: currentColor; }
+        .cr-card.c2 { color: #537587; }
+        .cr-card.c3 { color: var(--green); }
+        .cr-card.c6 { color: var(--orange); }
+        .cr-head { padding: 18px 16px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+        .cr-degree { display: block; font-family: var(--mono); font-size: 28px; font-weight: 800; }
+        .cr-level { color: var(--ink2); font-size: 14px; }
+        .cr-body { padding: 14px 16px 16px; color: var(--ink2); font-size: 15.5px; }
+        .cr-examples { margin-bottom: 9px; color: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 700; text-align: center; }
+        .cr-role { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 12px; background: currentColor; color: inherit; font-size: 13px; font-weight: 700; }
+        .cr-role span { color: white; }
+        .compare { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 16px 0; padding: 20px; border-radius: var(--r); background: var(--p800); color: white; }
+        .compare-item { text-align: center; }
+        .compare-formula { display: block; margin-bottom: 5px; font-family: var(--mono); font-size: 23px; font-weight: 750; }
+        .compare-item small { color: rgba(255,255,255,.7); font-size: 14px; }
+        .compare-sign { color: #f4d4b8; font-family: var(--mono); font-size: 24px; font-weight: 800; }
+        .memo { margin: 20px 0; padding: 16px 19px; border: 2px solid var(--orange); border-radius: var(--r-sm); background: var(--orange-t); color: var(--amber-d); font-size: 16.5px; }
+        .memo-title { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 800; }
+        .mcq-wrap { margin-top: 28px; }
+        .mcq-title { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--p700); font-family: var(--mono); font-size: 15px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+        .mcq-block { margin-bottom: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); box-shadow: var(--shadow); }
+        .mcq-q { margin-bottom: 12px; font-size: 16.5px; font-weight: 650; line-height: 1.55; }
+        .mcq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .mcq-opt { padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink2); cursor: pointer; font-size: 15.5px; text-align: left; transition: border-color .15s, background .15s; }
+        .mcq-opt:hover:not(:disabled) { border-color: var(--orange); background: #fffaf4; }
+        .mcq-opt:disabled { cursor: default; }
+        .mcq-opt.correct { border-color: var(--green); background: var(--green-t); color: var(--green-d); font-weight: 650; }
+        .mcq-opt.wrong { border-color: var(--red); background: var(--red-t); color: var(--red-d); }
+        .mcq-fb { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 7px; font-size: 15px; line-height: 1.55; }
+        .mcq-fb.visible { display: block; }
+        .mcq-fb.good { background: var(--green-t); color: var(--green-d); }
+        .mcq-fb.bad { background: var(--red-t); color: var(--red-d); }
+        .section-done { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 17px 20px; border-radius: var(--r); background: var(--p100); color: var(--p800); }
+        .done-label { font-weight: 700; }
+        .done-count { font-family: var(--mono); white-space: nowrap; }
+        .reset-btn { border: 0; background: none; color: var(--ink3); cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+        #back-top { position: fixed; right: 24px; bottom: 24px; width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--p600); color: white; box-shadow: 0 4px 16px rgba(74,78,52,.3); cursor: pointer; font-size: 20px; opacity: 0; pointer-events: none; transition: .2s; }
+        #back-top.visible { opacity: 1; pointer-events: auto; }
+        @media (max-width: 720px) {
+            body { padding-top: 72px; font-size: 16px; }
+            .tb-badge { display: none; }
+            .tb-progress { margin-left: auto; }
+            .shell { padding: 0 15px 55px; }
+            .hero { margin: 0 -15px 34px; padding: 38px 20px 34px; }
+            .hero-tag { font-size: 12px; }
+            .hero-sub { font-size: 16px; }
+            .process-grid, .cr-scale { grid-template-columns: 1fr; }
+            .general-scheme { flex-wrap: wrap; }
+            .scheme-cell { flex-basis: 40%; }
+            .compare { grid-template-columns: 1fr; gap: 8px; }
+            .compare-sign { transform: rotate(90deg); }
+            .mcq-opts { grid-template-columns: 1fr; }
+            .section-done { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 430px) {
+            .tb-progress-track { display: none; }
+            .topbar { gap: 5px; }
+            .hero h1 { font-size: 30px; }
+            .process-flow { font-size: 14px; }
+        }
+        @media print {
+            body { padding: 0; background: white; }
+            .topbar, .prog-bar-wrap, .menu-panel, .menu-overlay, #back-top, .reset-btn { display: none !important; }
+            .shell { max-width: none; padding: 0; }
+            .hero { margin: 0 0 25px; padding: 28px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .mcq-block, .process-card, .calc-card { break-inside: avoid; box-shadow: none; }
+            .mcq-opt:disabled { color: var(--ink2); }
+        }
+        body { padding-top: 0; }
+        #menu-overlay{display:none;position:fixed;inset:0;background:rgba(42,45,30,.3);z-index:1000}
+        #menu-overlay.open{display:block}
+        body:has(#wb.wb-open) #topbar,body:has(#wb.wb-open) .prog-bar-wrap{display:none}
+        #menu-panel{position:fixed;top:0;left:0;width:300px;height:100vh;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:20px;z-index:1001;box-shadow:4px 0 20px rgba(119,123,84,.12);transform:translateX(-100%);transition:transform .3s ease}
+        #menu-panel.open{transform:none}
+        .mp-title{font-size:14px;font-weight:800;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;padding:10px 12px 4px;font-family:var(--mono)}
+        .mp-item{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15.5px;color:var(--ink2);display:flex;gap:10px;align-items:center;margin-bottom:1px;transition:.1s;text-decoration:none}
+        .mp-item:hover{background:var(--p100);color:var(--p600)}
+        .mp-close{background:none;border:none;font-size:20px;color:var(--ink3);cursor:pointer;padding:4px;float:right;margin-bottom:8px;line-height:1}
+        .ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+        #topbar{position:fixed;top:12px;right:12px;left:auto;transform:none;width:auto;min-height:0;z-index:999;display:flex;align-items:center;background:#fff;border:1px solid #DCE2D7;border-radius:14px;padding:5px;box-shadow:0 6px 24px rgba(74,78,52,.14);color:#4a4e34;backdrop-filter:none}
+        .tb-collapsible{display:flex;align-items:center;gap:6px}
+        #topbar .tb-expand{display:none;width:36px;height:36px;align-items:center;justify-content:center}
+        #topbar.collapsed .tb-expand{display:flex;cursor:pointer}
+        #topbar.collapsed .tb-collapsible{display:none}
+        .tb-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;border-radius:9px;color:#5a5e42;cursor:pointer;flex-shrink:0}
+        .tb-btn:hover{background:#F0F1E8}
+        .tb-btn.active{background:#777B54;color:#fff}
+        .tb-sep{width:1px;height:24px;background:#E6E8D8;flex-shrink:0}
+        .tb-badge{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.8px;color:#777B54;white-space:nowrap;padding:0 4px}
+        .tb-stat{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:0 4px}
+        .tb-cap{font-size:11px;color:#6f7354;white-space:nowrap;line-height:1.1}
+        .tb-label{color:#4a4e34;font-weight:800}
+        .tb-prog-wrap{width:100%;min-width:72px;height:4px;background:#E6E8D8;border-radius:2px;overflow:hidden}
+        .tb-prog-fill{height:4px;width:0;background:#777B54;transition:width .2s}
+        .tb-streak{display:flex;gap:4px;align-items:center}
+        .tb-day{width:8px;height:4px;border-radius:2px;background:#E6E8D8}
+        .tb-day.done{background:#4a7c59}
+        .tb-day.today{box-shadow:0 0 0 1px #777B54}
+        @media(max-width:900px){.tb-badge{display:none}}
+        @media(max-width:420px){.tb-collapsible{gap:2px}.tb-sep{display:none}.tb-prog-wrap{min-width:56px}.tb-collapsible .tb-btn{width:31px}}
+        .mp-reset{display:flex;gap:10px;align-items:center;width:100%;margin-top:16px;padding:10px 12px;border:1px solid #E5CFC9;border-radius:8px;background:#fff;color:#914B42;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+        #draw-color-panel{position:fixed;top:72px;right:12px;z-index:998;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:calc(100vw - 24px);box-sizing:border-box;background:#fff;border:1px solid #DCE2D7;border-radius:14px;padding:6px 8px;box-shadow:0 6px 24px rgba(74,78,52,.14)}
+        .dp-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:none;border-radius:9px;background:transparent;color:#5a5e42;cursor:pointer}
+        .dp-btn:hover{background:#F0F1E8}
+        .dp-btn.active{background:#777B54;color:#fff}
+        .dp-sep{width:1px;height:22px;background:#E6E8D8}
+        .dt-color,.wb-col{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #DCE2D7;cursor:pointer;flex-shrink:0;padding:0}
+        .dt-color.on,.wb-col.on{box-shadow:0 0 0 2px #4a4e34}
+        #tb-draw-size,#wb-sz-range{width:76px;accent-color:#777B54;cursor:pointer}
+        #wb{display:none;position:fixed;z-index:1002;top:0;left:0;right:0;bottom:0;flex-direction:column;background:#fff;color:#4a4e34}
+        #wb.wb-open{display:flex}
+        #wb.side{left:55%;border-left:1px solid #DCE2D7;box-shadow:-8px 0 30px rgba(74,78,52,.15)}
+        #wb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#F7F6EF;border-bottom:1px solid #DCE2D7;flex-shrink:0}
+        .wb-group{display:flex;align-items:center;gap:3px;background:#fff;border:1px solid #E6E8D8;border-radius:11px;padding:3px 5px;min-height:40px;box-sizing:border-box}
+        .wb-group .wb-col{margin:0 3px}
+        .wb-tool{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:#5a5e42;cursor:pointer}
+        .wb-tool:hover{background:#F0F1E8}
+        .wb-tool.on{background:#777B54;color:#fff}
+        .wb-tool:disabled{opacity:.3;cursor:default}
+        .wb-btn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #E6E8D8;border-radius:11px;background:#fff;color:#4a4e34;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .wb-group .wb-btn{border:none;min-height:32px}
+        .wb-btn:hover{background:#F0F1E8}
+        #wb-bg{border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:#4a4e34;cursor:pointer}
+        #wb-page{font-size:12px;font-weight:700;min-width:36px;text-align:center}
+        #wb-area{flex:1;position:relative;overflow:auto}
+        #wb-sheet{position:relative;background:#fff}
+        #wb-sheet canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+        #wb-live{touch-action:none;cursor:crosshair}
+        #wb-sheet.bg-grid{background-image:linear-gradient(transparent 27px,#e3e6d8 27px),linear-gradient(90deg,transparent 27px,#e3e6d8 27px);background-size:28px 28px}
+        #wb-sheet.bg-lines{background-image:linear-gradient(transparent 33px,#e3e6d8 33px);background-size:100% 34px}
+        #wb-sheet.bg-dots{background-image:radial-gradient(#c9cdb8 1.3px,transparent 1.6px);background-size:28px 28px}
+        @media(max-width:700px){#wb-mode-btn{display:none}.wb-btn span{display:none}}
+        .ask-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,45,30,.4)}
+        .ask{width:100%;max-width:340px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(42,45,30,.3);color:#4a4e34}
+        .ask p{margin:0 0 18px;font-size:15px;font-weight:600;line-height:1.5}
+        .ask div{display:flex;justify-content:flex-end;gap:8px}
+        .ask button{padding:10px 18px;border-radius:10px;border:1px solid #DCE2D7;background:#fff;color:#4a4e34;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+        .ask .ask-yes{background:#914B42;border-color:#914B42;color:#fff}
+        .mp-num{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#EDEEE3;color:#5a5e42;font-size:14px;font-weight:800}
+        .compound-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+        .compound-card{--compound:#777b54;--compound-bg:#eaede6;overflow:hidden;border:1px solid var(--line);border-top:5px solid var(--compound);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .compound-card.dichromate{--compound:#c26a2d;--compound-bg:#f8e7d5}
+        .compound-card.chromate{--compound:#c39a21;--compound-bg:#faf2c9}
+        .compound-card.oxide{--compound:#8c3e35;--compound-bg:#f3e5e1}
+        .compound-head{padding:18px 18px 14px;background:var(--compound-bg)}
+        .compound-formula{display:block;margin-bottom:6px;color:var(--compound);font-family:var(--mono);font-size:27px;font-weight:800}
+        .compound-name{display:block;color:var(--ink);font-size:18px;font-weight:750;line-height:1.35}
+        .compound-kind{display:block;margin-top:4px;color:var(--ink2);font-size:14px;line-height:1.45}
+        .compound-body{padding:14px 18px 17px}
+        .compound-prop{display:grid;grid-template-columns:78px 1fr;gap:9px;padding:7px 0;border-bottom:1px solid var(--p100);font-size:15px;line-height:1.5}
+        .compound-prop:last-child{border-bottom:0}
+        .compound-prop b{color:var(--ink3);font-size:13px;font-weight:650}
+        .compound-prop span{color:var(--ink2)}
+        .compound-prop strong{color:var(--compound)}
+        .environment-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+        .environment-card{padding:16px 19px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .environment-card.acid{border-left:5px solid #c26a2d}
+        .environment-card.alkaline{border-left:5px solid #c39a21}
+        .environment-label{display:block;margin-bottom:4px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+        .environment-card.acid .environment-label{color:#a85119}
+        .environment-card.alkaline .environment-label{color:#917310}
+        .environment-card h3{margin-bottom:7px;font-size:19px}
+        .environment-card p{color:var(--ink2);font-size:16px}
+        .conversion-flow{display:grid;grid-template-columns:1fr 110px 1fr;align-items:center;gap:12px;margin:16px 0}
+        .conversion-node{padding:18px;border:2px solid;border-radius:var(--r);background:var(--white);text-align:center;box-shadow:var(--shadow)}
+        .conversion-node.yellow{border-color:#d8ba43;background:#fffbea}
+        .conversion-node.orange{border-color:#d98a4f;background:#fff6ed}
+        .conversion-node .anion{display:block;font-family:var(--mono);font-size:23px;font-weight:800}
+        .conversion-node.yellow .anion{color:#9b7a0d}
+        .conversion-node.orange .anion{color:#ad521d}
+        .conversion-node .color-name{display:block;margin-top:5px;color:var(--ink2);font-size:15px}
+        .conversion-middle{text-align:center;color:var(--ink3)}
+        .conversion-double-arrow{display:block;color:var(--orange);font-family:var(--mono);font-size:36px;line-height:1.2}
+        .conversion-middle small{display:block;font-size:13px;line-height:1.5}
+        .reaction-card{margin:12px 0;padding:15px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .reaction-card.acid{border-left:5px solid #c26a2d}
+        .reaction-card.alkaline{border-left:5px solid #c39a21}
+        .reaction-label{margin-bottom:8px;color:var(--ink2);font-size:15px;font-weight:700}
+        .reaction-equation{color:var(--p900);font-family:var(--mono);font-size:clamp(14px,2vw,18px);font-weight:650;line-height:1.8;overflow-wrap:anywhere}
+        .reaction-note{margin-top:7px;color:var(--ink3);font-size:14.5px}
+        @media(max-width:720px){.compound-grid,.environment-grid{grid-template-columns:1fr}.conversion-flow{grid-template-columns:1fr}.conversion-middle{display:flex;align-items:center;justify-content:center;gap:12px}.conversion-middle small br{display:none}}
+        .reduction-banner{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0;padding:18px 22px;border-radius:var(--r);background:var(--p800);color:#fff;text-align:center}
+        .reduction-banner .half{font-family:var(--mono);font-size:clamp(20px,3vw,28px);font-weight:800}
+        .reduction-banner .product{padding:5px 13px;border-radius:9px;background:rgba(255,255,255,.13);font-weight:700}
+        .medium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+        .medium-card{--medium:#777b54;--medium-bg:#eaede6;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .medium-card.acid{--medium:#b96832;--medium-bg:#f7e9dc}
+        .medium-card.neutral{--medium:#4a7c59;--medium-bg:#e4ece3}
+        .medium-card.strong-alkali{--medium:#28745d;--medium-bg:#e1f0e9}
+        .medium-head{padding:14px 17px;background:var(--medium-bg);color:var(--medium);font-size:18px;font-weight:800;line-height:1.35}
+        .medium-ege{padding:7px 17px;background:var(--amber-t);color:var(--amber-d);font-size:13px;font-weight:750}
+        .medium-body{padding:15px 17px}
+        .medium-caption{display:block;margin-bottom:4px;color:var(--ink3);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+        .medium-product{margin-bottom:13px;color:var(--ink);font-family:var(--mono);font-size:17px;font-weight:750;line-height:1.6}
+        .color-change{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0 14px;color:var(--ink2);font-size:13px}
+        .tube-figure{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
+        .test-tube{width:34px;height:76px;overflow:visible}
+        .tube-label{max-width:68px;color:var(--ink2);font-size:11.5px;line-height:1.25;text-align:center}
+        .tube-arrow{color:var(--ink3);font-family:var(--mono);font-size:20px;font-weight:700}
+        .medium-observation{color:var(--ink2);font-size:15px;line-height:1.6}
+        .medium-observation strong{color:var(--ink)}
+        .reaction-group{margin:14px 0 24px}
+        .reaction-group-title{margin-bottom:8px;color:var(--p700);font-size:17px;font-weight:750}
+        .ege-note{margin:18px 0;padding:16px 19px;border:2px solid var(--amber);border-radius:var(--r-sm);background:var(--amber-t);color:var(--amber-d);font-size:16.5px;line-height:1.65}
+        .ege-note strong{display:block;margin-bottom:5px;font-size:17px}
+        .summary-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .summary-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+        .summary-table th{padding:11px 14px;background:var(--p800);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-align:left}
+        .summary-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+        .summary-table tr:last-child td{border-bottom:0}
+        .summary-table td:first-child{color:var(--ink);font-weight:750;white-space:nowrap}
+        .summary-table td:nth-child(2){font-family:var(--mono);font-weight:650}
+        @media(max-width:900px){.medium-grid{grid-template-columns:1fr}}
+        .reducer-intro{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:15px 18px;border-radius:var(--r);background:var(--green-t);color:var(--green-d);text-align:center}
+        .reducer-intro .electron{font-family:var(--mono);font-size:21px;font-weight:800}
+        .memorize-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 14px;padding:12px 16px;border:2px solid var(--red);border-radius:var(--r-sm);background:var(--red-t);color:var(--red-d);font-size:16px}
+        .memorize-note strong{font-weight:800}
+        .reducer-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .reducer-table{width:100%;min-width:900px;border-collapse:collapse;font-size:15px;line-height:1.55}
+        .reducer-table th{padding:12px 15px;background:var(--p800);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-align:left}
+        .reducer-table td{padding:11px 15px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+        .reducer-table tr:last-child td{border-bottom:0}
+        .reducer-table tbody tr:nth-child(even){background:#fafaf5}
+        .reducer-table td:first-child{color:var(--ink);font-weight:650}
+        .reducer-table .chem{font-family:var(--mono);font-weight:650;white-space:normal}
+        .reducer-table .transition{color:var(--green-d);font-family:var(--mono);font-weight:750;white-space:nowrap}
+        .reducer-table .product{color:var(--p900);font-family:var(--mono);font-weight:750}
+        .product-visual{display:flex;align-items:center;gap:9px;min-width:170px}
+        .product-tube{--liquid:#f7f7f2;position:relative;display:inline-block;width:23px;height:52px;flex:0 0 23px;border:1.6px solid #8a8a6c;border-top:0;border-radius:0 0 11px 11px;background:linear-gradient(to bottom,transparent 24%,var(--liquid) 24%)}
+        .product-tube::before{content:'';position:absolute;top:0;left:-4px;width:29px;border-top:1.6px solid #8a8a6c}
+        .product-tube.gas{background:var(--liquid)}
+        .product-tube.precipitate::after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:15px;border-radius:50% 50% 9px 9px;background:var(--solid)}
+        .product-color{display:block;margin-top:3px;color:var(--ink3);font-family:var(--font);font-size:12.5px;font-weight:550;line-height:1.35;white-space:normal}
+        .reducer-table small{display:block;margin-top:3px;color:var(--ink3);font-size:13px}
+        .special-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+        .special-card{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--p500);border-radius:var(--r-sm);background:var(--white);box-shadow:var(--shadow)}
+        .special-card h3{margin-bottom:7px;color:var(--p800);font-size:17px;line-height:1.35}
+        .special-card p{color:var(--ink2);font-size:15.5px;line-height:1.65}
+        .special-card strong{color:var(--ink)}
+        .special-card.halides{border-left-color:#b7862f}
+        .special-card.peroxides{border-left-color:#3d5a80}
+        .special-card.sulfides{border-left-color:#c39a21}
+        .special-card.iron{border-left-color:#914b42}
+        @media(max-width:720px){.special-grid{grid-template-columns:1fr}}
+        .balance-board{margin:14px 0;padding:8px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+        .balance-row{display:grid;grid-template-columns:1fr 120px 65px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:16px}
+        .balance-row:last-child{border-bottom:0}
+        .balance-row.head{color:var(--ink3);font-family:var(--font);font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+        .balance-row .electrons{color:var(--ink2);text-align:center}
+        .balance-row .factor{color:var(--orange);font-size:20px;font-weight:800;text-align:center}
+        .balance-result{margin-top:10px;padding:12px 15px;border-radius:8px;background:var(--p100);color:var(--p900);font-family:var(--mono);font-size:15.5px;line-height:1.8;overflow-wrap:anywhere}
+        .twos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:14px 0}
+        .two-card{padding:16px 17px;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow);text-align:center}
+        .two-card .chem{display:block;margin-bottom:6px;color:var(--green-d);font-family:var(--mono);font-size:17px;font-weight:750}
+        .two-card span:last-child{color:var(--ink2);font-size:14px}
+        .ege-criteria{display:grid;grid-template-columns:145px 1fr;gap:18px;align-items:center;margin:14px 0;padding:18px 20px;border:2px solid var(--orange);border-radius:var(--r);background:var(--orange-t)}
+        .ege-points{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--amber-d)}
+        .ege-points b{display:grid;place-items:center;width:52px;height:52px;border-radius:11px;background:#fff;font-size:29px}
+        .ege-points span{font-size:14px;font-weight:750;line-height:1.3}
+        .ege-criteria ul{padding-left:20px;color:var(--amber-d);font-size:16px}
+        .ege-criteria li{margin:5px 0}
+        @media(max-width:720px){.twos-grid{grid-template-columns:1fr}.balance-row{grid-template-columns:1fr 70px 45px;font-size:13px}.ege-criteria{grid-template-columns:1fr}}
+        .memo-red{background:var(--red-t);border:2.5px solid #914B42;border-radius:var(--r);padding:14px 18px;margin:4px 0 18px;color:#6b3832;font-size:17.5px;font-weight:600;text-align:center;line-height:1.6}
+        .memo-red b{color:#914B42;text-transform:uppercase;letter-spacing:.5px}
+        .eb-step{display:flex;gap:12px;margin:12px 0}
+        .eb-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p600);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+        .eb-body{flex:1;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow);font-size:16.5px}
+        .eb-t{font-weight:800;color:var(--p800);margin-bottom:6px}
+        .eb-body ul{padding-left:18px;margin:4px 0}
+        .eb-body p{margin:6px 0;font-size:16px}
+        .eb-eq{font-family:var(--mono);font-size:16px;background:var(--p50);border-radius:var(--r-sm);padding:8px 12px;margin:6px 0;line-height:1.9;overflow-wrap:anywhere}
+        .eb-eq.done{background:var(--green-t);color:var(--green-d);font-weight:700}
+        .eb-eq mark{background:#F5D9A8;color:#5a3a10;border-radius:4px;padding:0 4px;font-weight:800}
+        .eb-bal{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
+        .eb-row{display:grid;grid-template-columns:1fr 36px 46px 36px 215px;align-items:center;text-align:center;border-top:1px solid var(--line);padding:6px 8px;font-size:16px}
+        .eb-row:first-child{border-top:none}
+        .eb-head{background:var(--p700);color:#fff;font-family:var(--mono);font-size:14px;text-transform:uppercase}
+        .eb-hr{font-family:var(--mono);font-weight:700}
+        .eb-row .eb-hr{text-align:left}
+        .eb-nok{font-weight:800;color:var(--ink3)}
+        .eb-k{font-weight:800;font-size:18px;color:#914B42}
+        .eb-role{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:2px 8px}
+        .eb-role.ox{background:var(--red-t);color:#6b3832}
+        .eb-role.red{background:var(--green-t);color:#315C45}
+        .eb-twos{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+        .eb-two{border:2px solid var(--c);border-radius:var(--r);background:var(--bg-c);padding:12px 14px}
+        .eb-two.must{--c:#315C45;--bg-c:#E4ECE3}
+        .eb-two.can{--c:#7a5326;--bg-c:#F5EDD8}
+        .eb-two.no{--c:#914B42;--bg-c:#F3E5E1}
+        .eb-two-h{font-weight:800;color:var(--c);font-size:17px}
+        .eb-two p{font-size:16px;margin:4px 0 8px}
+        .eb-two .eb-hr{display:inline-block;background:var(--white);border-radius:6px;padding:3px 10px;margin:3px 6px 3px 0;font-size:15.5px}
+        .score-list{display:table;margin:8px auto 12px;padding-left:22px;text-align:left}
+        #s5 .eb-body{font-size:17.5px;font-weight:500}
+        #s5 .eb-body p{font-size:17px;line-height:1.65}
+        #s5 .eb-t{font-size:18px}
+        #s5 .eb-eq{font-size:18px;font-weight:750}
+        #s5 .eb-row{font-size:17px}
+        #s5 .eb-hr{font-weight:800}
+        #s5 .eb-two p{font-size:17px}
+        #s5 .eb-two .eb-hr{font-size:17px;font-weight:800}
+        #s5 .memo-red{font-size:18px}
+        .reaction-equation{font-size:clamp(16px,2vw,20px);font-weight:750}
+        .reducer-table .chem{font-weight:700}
+        .reducer-table .transition{font-weight:800}
+        .reducer-table{font-size:17px;line-height:1.6}
+        .reducer-table th{font-size:14px;font-weight:800}
+        .reducer-table .chem{font-size:17px;font-weight:750}
+        .reducer-table .transition{font-size:18px;font-weight:800}
+        .reducer-table .product{font-size:17px;font-weight:800}
+        .reducer-table .product-color{color:var(--ink2);font-size:14.5px;font-weight:650}
+        .reducer-table small{font-size:14px;font-weight:650}
+        #s4 .memorize-note{font-size:18px}
+        @media(max-width:560px){.eb-row{grid-template-columns:1fr 24px 28px 24px 118px;font-size:14.5px}.eb-role{font-size:14px;padding:2px 4px}.eb-step{gap:8px}#s5 .eb-eq{font-size:16px}#s5 .eb-two .eb-hr{font-size:15.5px}}
+        .zad-section{margin-bottom:56px;scroll-margin-top:82px}
+        .zad-hdr{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:2px solid var(--p200);margin-bottom:24px}
+        .zad-hdr-num{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--p900),var(--p500));color:#fff;font-family:var(--mono);font-weight:700;font-size:17.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(74,78,52,.35);flex-shrink:0}
+        .zad-hdr-title{font-size:clamp(18px,2.5vw,24px);font-weight:700;color:var(--p900)}
+        .zad-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+        .tr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+        .tr-count{font-weight:700;color:var(--p700);font-size:16.5px}
+        .tr-line{height:6px;background:var(--p100);border-radius:3px;margin:12px 0 18px;overflow:hidden}
+        .tr-line-fill{height:100%;background:var(--p600);transition:width .3s}
+        .tr-cond p{margin:0 0 12px;line-height:1.65}
+        .tr-label{display:block;font-weight:700;font-size:16.5px;margin:18px 0 6px;color:var(--p700)}
+        .tr-input{width:100%;box-sizing:border-box;padding:13px 14px;font-size:18px;font-family:inherit;border:2px solid #DCE2D7;border-radius:10px;background:#fff;color:inherit;outline:none}
+        .tr-input:focus{border-color:var(--p600)}
+        .tr-input.bad{border-color:#914B42;background:#F8EDEA}
+        .tr-input.good{border-color:#4a7c59;background:#EEF4ED}
+        .tr-preview{min-height:24px;margin-top:8px;font-size:18px;overflow-wrap:anywhere;color:#5c5f47}
+        .tr-msg{font-weight:700;font-size:16.5px;line-height:1.5}
+        .tr-msg.bad{color:#914B42}
+        .tr-msg.good{color:#315C45}
+        .tr-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+        .tr-btn{padding:11px 22px;border:none;border-radius:10px;background:var(--p600);color:#fff;font-weight:700;font-family:inherit;font-size:16.5px;cursor:pointer}
+        .tr-sol{margin-top:16px;padding:16px 18px;background:#F5F1E6;border-radius:10px;overflow-wrap:anywhere}
+        .tr-sol p{margin:0 0 10px;line-height:1.7}
+        .tr-sol p:last-child{margin-bottom:0}
+        .fin{text-align:center;animation:finPop .5s cubic-bezier(.34,1.56,.64,1)}
+        @keyframes finPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+        .fin-hero{background:linear-gradient(135deg,#777B54,#4a4e34);color:#fff;border-radius:16px;padding:28px 20px 56px}
+        .fin-hero h3{margin:12px 0 8px;font-size:26px;font-weight:800}
+        .fin-hero p{margin:0 auto;max-width:420px;font-size:17.5px;line-height:1.6;opacity:.92}
+        .fin-ring{width:136px;height:136px;margin:-40px auto 0;border-radius:50%;background:conic-gradient(#D9A441 var(--pct),#E6E8D8 0);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(74,78,52,.22);position:relative}
+        .fin-ring div{width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .fin-ring b{font-size:28px;color:#4a4e34}
+        .fin-ring span{font-size:14px;color:#6f7354}
+        .fin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+        .fin-stat{background:#F5F1E6;border-radius:14px;padding:14px 6px}
+        .fin-stat b{display:block;font-size:26px;color:#4a4e34}
+        .fin-stat span{font-size:14.5px;color:#6f7354;line-height:1.3}
+        .fin-stat.good{background:#E4ECE3}.fin-stat.good b{color:#315C45}
+        .fin-stat.bad{background:#F3E5E1}.fin-stat.bad b{color:#914B42}
+        .fin-errs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:18px;font-size:16.5px;font-weight:700;color:#4a4e34}
+        .fin-errs em{font-style:normal;background:#F3E5E1;color:#914B42;border-radius:999px;padding:5px 12px}
+        .fin-btn{margin-top:22px;padding:13px 32px;font-size:17.5px}
+        .fin-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99999}
+        .fin-confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:finFall linear forwards}
+        @keyframes finFall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+        .fin-icon{width:72px;height:72px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+        .fin-flask{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+        .print-sheet{display:none}
+        @media print{.compound-card,.environment-card,.conversion-node,.reaction-card,.medium-card,.reduction-banner,.ege-note,.special-card,.reducer-wrap,.balance-board,.two-card,.ege-criteria,.eb-bal,.eb-step,.eb-two,.memo-red{break-inside:avoid;box-shadow:none}#tr-card{display:none!important}.print-sheet{display:block}.ps-task{margin:0 0 18px;break-inside:avoid}.ps-num{font-weight:800;color:var(--p600);margin-bottom:5px}.ps-line{height:25px;border-bottom:1px solid var(--p300)}
+        @media print{#topbar,#menu-overlay,#menu-panel,#wb,#draw-canvas,#laser-canvas,#draw-color-panel,.ask-ov{display:none!important}}
+    </style>
+<style>@media(max-width:650px){.special-grid{grid-template-columns:1fr}}</style>
+    <style>
+        .chlorine-example .reaction-equation {display:flex;align-items:baseline;flex-wrap:nowrap;gap:14px;padding-top:58px;position:relative;width:max-content;white-space:nowrap;font-size:20px}
+        .chlorine-example .reagent {display:inline-flex;flex-direction:column;align-items:center}
+        .chlorine-example .reagent small {font:600 14px/1.5 var(--font);text-align:center;margin-top:58px}
+        .chlorine-example .oxidant {color:#99482c}
+        .chlorine-example .reductant {color:#365d83}
+        .chlorine-example .atom {position:relative;display:inline-block}
+        .chlorine-example .atom sup {position:absolute;bottom:84%;left:50%;transform:translateX(-50%);font-size:14px;line-height:1;white-space:nowrap;width:max-content}
+        .chlorine-example {overflow-x:auto}
+        .chlorine-example .arrows {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+        .chlorine-example .reaction-note {color:var(--ink2);line-height:1.55}
+
+    </style>
+    <style>
+        #s8 .reaction-equation {padding:62px 12px 54px}
+        #s8 .temp-arrow {display:inline-block;position:relative;text-align:center;min-width:82px}
+        #s8 .temp-arrow span {position:absolute;bottom:78%;left:50%;transform:translateX(-50%);font:600 14px/1.2 var(--font);color:var(--ink2)}
+        #s8 .flow-notes {display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;font-weight:700;color:#99482c}
+        #s8 .flow-notes span:last-child {color:#365d83}
+        #s8 .reaction-label {margin-bottom:0}
+    </style>
+    <style>
+        :is(#s2,#s3,#s7) .product-visual {gap:14px;min-width:170px}
+        :is(#s2,#s3,#s7) .product-tube.rising-gas {
+            --bubble:rgba(255,255,255,.9);
+            --rim:#81929d;
+            --liquid:#edf4f6;
+            margin:32px 3px 2px;
+            background:linear-gradient(to bottom, transparent 34%, var(--liquid) 34%);
+        }
+        :is(#s2,#s3,#s7) .brown-gas {--bubble:#b7643a;--rim:#873e20;--liquid:#efd5be}
+        :is(#s2,#s3,#s7) .rising-gas::after {
+            content:"";
+            position:absolute;
+            width:8px;
+            height:8px;
+            left:6px;
+            top:26px;
+            border-radius:50%;
+            background:var(--bubble);
+            border:1px solid var(--rim);
+            box-shadow: 5px -12px 0 -2px var(--bubble), 5px -12px 0 -1px var(--rim),
+                -4px -23px 0 -1px var(--bubble), -4px -23px 0 var(--rim),
+                4px -35px 0 -2px var(--bubble), 4px -35px 0 -1px var(--rim),
+                -3px -48px 0 var(--bubble), -3px -48px 0 1px var(--rim),
+                6px -57px 0 -2px var(--bubble), 6px -57px 0 -1px var(--rim);
+        }
+        :is(#s2,#s3,#s7) .air-oxidation::after {
+            box-shadow: 5px -12px 0 -2px var(--bubble), 5px -12px 0 -1px var(--rim),
+                -4px -23px 0 -1px var(--bubble), -4px -23px 0 var(--rim),
+                4px -35px 0 -2px #f0c8a8, 4px -35px 0 -1px #b6815c,
+                -3px -48px 0 #b7643a, -3px -48px 0 1px #873e20,
+                6px -57px 0 -2px #b7643a, 6px -57px 0 -1px #873e20;
+        }
+        #s7 .chlorine-gas {--bubble:#d8de63;--rim:#858b30;--liquid:#f1f4c8}
+        @media print {:is(#s2,#s3,#s7) .product-visual {print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+    </style>
+</head>
+<body>
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" id="pf"></div></div>
+
+    <div id="topbar" class="collapsed" onclick="expandTopbar()" title="Панель инструментов">
+        <span class="tb-expand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+        <div class="tb-collapsible">
+            <button class="tb-btn" onclick="openMenu()" title="Меню" aria-label="Открыть меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+            <span class="tb-badge">ОВР · ЧАСТЬ 3 · ЕГЭ ХИМИЯ</span>
+            <div class="tb-sep"></div>
+            <div class="tb-stat"><span class="tb-cap">Прочитано <b class="tb-label" id="tb-lbl">0%</b></span><div class="tb-prog-wrap"><div class="tb-prog-fill" id="tb-pf"></div></div></div>
+            <div class="tb-sep"></div>
+            <div class="tb-stat"><span class="tb-cap" id="tb-days">0 дней подряд</span><div class="tb-streak" id="tb-streak"></div></div>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" id="wb-toggle-btn" onclick="wbOpen()" title="Доска [W]" aria-label="Открыть доску"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></svg></button>
+            <button class="tb-btn" id="tb-draw-toggle" onclick="setTool('pencil')" title="Рисовать по конспекту [P]" aria-label="Рисовать по конспекту"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
+            <button class="tb-btn" onclick="window.print()" title="Распечатать конспект" aria-label="Распечатать конспект"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg></button>
+            <button class="tb-btn" onclick="toggleTopbar(event)" title="Свернуть" aria-label="Свернуть панель"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+    </div>
+
+    <div id="menu-overlay" onclick="closeMenu()"></div>
+    <nav id="menu-panel" aria-label="Содержание">
+        <button class="mp-close" onclick="closeMenu()" aria-label="Закрыть меню">✕</button>
+        <div class="mp-title">ОВР. Другие окислители</div>
+        <a class="mp-item" href="#s1" onclick="mpGo(event,'s1')"><b class="mp-num">1</b>Как выбрать продукты ОВР</a>
+        <a class="mp-item" href="#s2" onclick="mpGo(event,'s2')"><b class="mp-num">2</b>Окислители и продукты их восстановления</a>
+        <a class="mp-item" href="#s3" onclick="mpGo(event,'s3')"><b class="mp-num">3</b>Азотная и серная кислоты</a>
+        <a class="mp-item" href="#s4" onclick="mpGo(event,'s4')"><b class="mp-num">4</b>Пероксид водорода H₂O₂</a>
+        <a class="mp-item" href="#s5" onclick="mpGo(event,'s5')"><b class="mp-num">5</b>Хлор и бром как окислители</a>
+        <a class="mp-item" href="#s6" onclick="mpGo(event,'s6')"><b class="mp-num">6</b>Гипохлориты, хлориты, хлораты и перхлораты</a>
+        <a class="mp-item" href="#s7" onclick="mpGo(event,'s7')"><b class="mp-num">7</b>Восстановители и продукты окисления</a>
+        <a class="mp-item" href="#s8" onclick="mpGo(event,'s8')"><b class="mp-num">8</b>Диспропорционирование и сопропорционирование</a>
+        <a class="mp-item" href="#s9" onclick="mpGo(event,'s9')"><b class="mp-num">9</b>Тренажёр · 35 заданий</a>
+        <button class="mp-reset" onclick="clearAll()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Сбросить статистику и доску</button>
+    </nav>
+
+    <main class="shell">
+        <header class="hero">
+            <div class="hero-tag">ЕГЭ Химия 2026–2027 · Задание №29</div>
+            <h1>ОВР. Другие окислители<br><em>и восстановители</em></h1>
+            <p class="hero-sub">Конспект 3 · После перманганатов и дихроматов</p>
+            <div class="hero-score"><b>2</b><span>первичных балла<br>за задание 29</span></div>
+        </header>
+
+        <section class="section" id="s1">
+            <div class="section-header">
+                <div class="section-num">1</div>
+                <h2 class="section-title">Как выбрать продукты ОВР</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body"><strong>Окислитель</strong> принимает электроны, его степень окисления понижается. <strong>Восстановитель</strong> отдаёт электроны, его степень окисления повышается.</p>
+                <p class="body">В реакциях с перманганатом ты смотрел на среду. Здесь сначала посмотри, <strong>какой окислитель дан и с чем он реагирует</strong>. Для кислот особенно важна концентрация, для галогенов — состав раствора и температура.</p>
+                <h2 class="sub-title">Какие окислители разберём</h2>
+                <p class="body">Азотная кислота разной концентрации, концентрированная серная кислота, пероксид водорода, галогены, хлораты и перхлораты. В каждом случае проследим, что получается из обоих участников ОВР.</p>
+            </div>
+        </section>
+        <section class="section" id="s2">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <h2 class="section-title">Окислители и продукты их восстановления</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body">Найди окислитель и сверь условия. Если для одной кислоты подходят несколько строк, посмотри, какой продукт указан в задании. Для азотной кислоты важны и концентрация, и активность металла.</p>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="Таблица окислителей">
+                    <table class="reducer-table">
+                        <thead><tr><th>Окислитель</th><th>Условия</th><th>Переход</th><th>Продукт восстановления</th></tr></thead>
+                        <tbody>
+                            <tr><td class="chem">HNO₃ (конц.)</td><td>С медью</td><td class="transition">N⁺⁵ + ē → N⁺⁴</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑<span class="product-color">Бурый газ</span></div></div></td></tr>
+                            <tr><td class="chem">HNO₃ (разб.)</td><td>С медью</td><td class="transition">N⁺⁵ + 3ē → N⁺²</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas air-oxidation" aria-hidden="true"></span><div>NO↑<span class="product-color">Бесцветный газ, буреет на воздухе</span></div></div></td></tr>
+                            <tr><td class="chem">HNO₃ (разб.)</td><td>С активными металлами возможны разные продукты</td><td class="transition">2N⁺⁵ + 8ē → 2N⁺¹</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>N₂O↑<span class="product-color">Бесцветный газ. У азота средняя с. о. +1</span></div></div></td></tr>
+                            <tr><td class="chem">HNO₃ (разб.)</td><td>Другой возможный продукт</td><td class="transition">2N⁺⁵ + 10ē → N₂⁰</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>N₂↑<span class="product-color">Бесцветный газ</span></div></div></td></tr>
+                            <tr><td class="chem">HNO₃ (очень разб.)</td><td>С активными металлами</td><td class="transition">N⁺⁵ + 8ē → N⁻³</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>NH₄NO₃<span class="product-color">В растворе. Восстанавливается азот в NH₄⁺</span></div></div></td></tr>
+                            <tr><td class="chem">H₂SO₄ (конц.)</td><td>С медью при нагревании</td><td class="transition">S⁺⁶ + 2ē → S⁺⁴</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>SO₂↑<span class="product-color">Бесцветный газ</span></div></div></td></tr>
+                            <tr><td class="chem">H₂SO₄ (конц.)</td><td>С сильными восстановителями возможна сера</td><td class="transition">S⁺⁶ + 6ē → S⁰</td><td class="product"><div class="product-visual"><span class="product-tube precipitate" style="--solid:#e4c62f;--liquid:#f4f5ef" aria-hidden="true"></span><div>S↓<span class="product-color">Жёлтый осадок</span></div></div></td></tr>
+                            <tr><td class="chem">H₂SO₄ (конц.)</td><td>Возможен и более глубокий переход</td><td class="transition">S⁺⁶ + 8ē → S⁻²</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>H₂S↑<span class="product-color">Бесцветный газ</span></div></div></td></tr>
+                            <tr><td class="chem">H₂O₂</td><td>В кислой среде</td><td class="transition">2O⁻¹ + 2ē → 2O⁻²</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>H₂O<span class="product-color">Вода</span></div></div></td></tr>
+                            <tr><td class="chem">H₂O₂</td><td>В щелочной среде</td><td class="transition">2O⁻¹ + 2ē → 2O⁻²</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>2OH⁻<span class="product-color">Гидроксид-ионы</span></div></div></td></tr>
+                            
+                            <tr><td class="chem">Cl₂</td><td>С бромидом калия</td><td class="transition">Cl₂⁰ + 2ē → 2Cl⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#bd723e" aria-hidden="true"></span><div>KCl<span class="product-color">Раствор окрашивает выделившийся Br₂</span></div></div></td></tr>
+                            <tr><td class="chem">Br₂</td><td>С сероводородом</td><td class="transition">Br₂⁰ + 2ē → 2Br⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>HBr<span class="product-color">При недостатке брома выделяется сера</span></div></div></td></tr>
+                            
+                            <tr><td class="chem">KClO</td><td>С сульфитом калия в растворе</td><td class="transition">Cl⁺¹ + 2ē → Cl⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>KCl<span class="product-color">Сульфит окисляется до сульфата</span></div></div></td></tr>
+                            <tr><td class="chem">KClO₂</td><td>При полном восстановлении хлорита</td><td class="transition">Cl⁺³ + 4ē → Cl⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>Cl⁻<span class="product-color">Хлорид-ион</span></div></div></td></tr>
+                            <tr><td class="chem">KClO₃</td><td>При полном восстановлении хлората</td><td class="transition">Cl⁺⁵ + 6ē → Cl⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>Cl⁻<span class="product-color">Хлорид-ион</span></div></div></td></tr>
+                            <tr><td class="chem">KClO₄</td><td>При полном восстановлении перхлората</td><td class="transition">Cl⁺⁷ + 8ē → Cl⁻¹</td><td class="product"><div class="product-visual"><span class="product-tube solution" style="--liquid:#edf4f6" aria-hidden="true"></span><div>Cl⁻<span class="product-color">Хлорид-ион. В обычном водном растворе перхлорат устойчив</span></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="s3">
+            <div class="section-header">
+                <div class="section-num">3</div>
+                <h2 class="section-title">Азотная и серная кислоты как окислители</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body">В типичных ОВР с металлами образуются <strong>соль, вода и продукт восстановления кислоты</strong>. Водород не выделяется.</p>
+                <div class="box" style="background:var(--p100);text-align:center"><strong>Ряд активности · фрагмент</strong><br>Mg → <strong>Al</strong> → Zn → Fe → Sn → Pb → <strong>H</strong> → Cu → Ag</div>
+                <p class="body">Положение металла подсказывает типичный продукт. Если в задаче указан газ, осадок или состав раствора, сверься с этим условием. Для активных металлов возможны разные продукты.</p>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="Сравнение кислот">
+<table class="reducer-table" style="min-width:910px">
+<thead><tr><th>Условия и положение металла</th><th>Восстановитель</th><th>Продукт восстановления и с. о.</th><th>Уравнение реакции</th></tr></thead>
+
+<tbody style="border:3px solid #99482c"><tr><th colspan="4" scope="rowgroup" style="background:#f8e5d9;color:#99482c;font-size:19px">HNO₃ (конц.)</th></tr>
+                            <tr><td>После H</td><td class="chem">Cu<span class="product-color">Cu⁰ → Cu⁺²</span></td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td><td class="chem">Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O</td></tr>
+                            <tr><td>После H</td><td class="chem">Ag</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td><td class="chem">Ag + 2HNO₃ → AgNO₃ + NO₂↑ + H₂O</td></tr>
+                            <tr><td>Между Al и H</td><td class="chem">Zn</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td><td class="chem">Zn + 4HNO₃ → Zn(NO₃)₂ + 2NO₂↑ + 2H₂O</td></tr>
+                            <tr><td>Неметалл</td><td class="chem">S</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td><td class="chem">S + 6HNO₃ → H₂SO₄ + 6NO₂↑ + 2H₂O</td></tr>
+                            <tr>
+                                <td>Сильное нагревание</td>
+                                <td class="chem">Fe<span class="product-color">Fe⁰ → Fe⁺³</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td>
+                                <td class="chem">Fe + 6HNO₃ → Fe(NO₃)₃ + 3NO₂↑ + 3H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Оксид железа(II)</td>
+                                <td class="chem">FeO<span class="product-color">Fe⁺² → Fe⁺³</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td>
+                                <td class="chem">FeO + 4HNO₃ → Fe(NO₃)₃ + NO₂↑ + 2H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Железная окалина · смешанный оксид железа(II, III)</td>
+                                <td class="chem">Fe₃O₄<span class="product-color">Fe⁺² → Fe⁺³</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td>
+                                <td class="chem">Fe₃O₄ + 10HNO₃ → 3Fe(NO₃)₃ + NO₂↑ + 5H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Фосфор</td>
+                                <td class="chem">P<span class="product-color">P⁰ → P⁺⁵</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td>
+                                <td class="chem">P + 5HNO₃ → H₃PO₄ + 5NO₂↑ + H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Фосфин</td>
+                                <td class="chem">PH₃<span class="product-color">P⁻³ → P⁺⁵</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas brown-gas" aria-hidden="true"></span><div>NO₂↑ · +5 → +4<span class="product-color">бурый газ</span></div></div></td>
+                                <td class="chem">PH₃ + 8HNO₃ → H₃PO₄ + 8NO₂↑ + 4H₂O</td>
+                            </tr>
+                        </tbody>
+<tbody style="border:3px solid #365d83"><tr><th colspan="4" scope="rowgroup" style="background:#e4eff9;color:#365d83;font-size:19px">HNO₃ (разб.)</th></tr>
+                            <tr><td>После H</td><td class="chem">Cu<span class="product-color">Cu⁰ → Cu⁺²</span></td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas air-oxidation" aria-hidden="true"></span><div>NO↑ · +5 → +2<span class="product-color">бесцветный газ, буреет на воздухе</span></div></div></td><td class="chem">3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O</td></tr>
+                            <tr><td>Между Al и H · указан оксид азота(I)</td><td class="chem">Zn</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>N₂O↑ · +5 → +1<span class="product-color">бесцветный газ, средняя с. о. азота +1</span></div></div></td><td class="chem">4Zn + 10HNO₃ → 4Zn(NO₃)₂ + N₂O↑ + 5H₂O</td></tr>
+                            <tr><td>До Al · указан азот</td><td class="chem">Mg</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>N₂↑ · +5 → 0<span class="product-color">бесцветный газ</span></div></div></td><td class="chem">5Mg + 12HNO₃ → 5Mg(NO₃)₂ + N₂↑ + 6H₂O</td></tr>
+                            <tr><td>Очень разбавленная кислота · две соли без газа</td><td class="chem">Zn</td><td class="product"><div class="product-visual"><span class="product-tube " style="--liquid:#fafafa" aria-hidden="true"></span><div>NH₄NO₃ · +5 → −3<span class="product-color">азот в NH₄⁺</span></div></div></td><td class="chem">4Zn + 10HNO₃ → 4Zn(NO₃)₂ + NH₄NO₃ + 3H₂O</td></tr>
+                        </tbody>
+<tbody style="border:3px solid #4b683a"><tr><th colspan="4" scope="rowgroup" style="background:#e7efdf;color:#4b683a;font-size:19px">H₂SO₄ (конц.)</th></tr>
+                            <tr><td>После H · нагревание</td><td class="chem">Cu<span class="product-color">Cu⁰ → Cu⁺²</span></td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>SO₂↑ · +6 → +4<span class="product-color">бесцветный газ</span></div></div></td><td class="chem">Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O</td></tr>
+                            <tr>
+                                <td>Оксид меди(I) · нагревание</td>
+                                <td class="chem">Cu₂O<span class="product-color">Cu⁺¹ → Cu⁺²</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>SO₂↑ · +6 → +4<span class="product-color">бесцветный газ</span></div></div></td>
+                                <td class="chem">Cu₂O + 3H₂SO₄ → 2CuSO₄ + SO₂↑ + 3H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Фосфор · нагревание</td>
+                                <td class="chem">P<span class="product-color">P⁰ → P⁺⁵</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>SO₂↑ · +6 → +4<span class="product-color">бесцветный газ</span></div></div></td>
+                                <td class="chem">2P + 5H₂SO₄ → 2H₃PO₄ + 5SO₂↑ + 2H₂O</td>
+                            </tr>
+                            <tr>
+                                <td>Фосфин</td>
+                                <td class="chem">PH₃<span class="product-color">P⁻³ → P⁺⁵</span></td>
+                                <td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>SO₂↑ · +6 → +4<span class="product-color">бесцветный газ</span></div></div></td>
+                                <td class="chem">PH₃ + 4H₂SO₄ → H₃PO₄ + 4SO₂↑ + 4H₂O</td>
+                            </tr>
+                            <tr><td>Между Al и H · жёлтый осадок</td><td class="chem">Zn</td><td class="product"><div class="product-visual"><span class="product-tube precipitate" style="--liquid:#fafafa;--solid:#e4c62f" aria-hidden="true"></span><div>S↓ · +6 → 0<span class="product-color">сера</span></div></div></td><td class="chem">3Zn + 4H₂SO₄ → 3ZnSO₄ + S↓ + 4H₂O</td></tr>
+                            <tr><td>Между Al и H · указан сероводород</td><td class="chem">Zn</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>H₂S↑ · +6 → −2<span class="product-color">бесцветный газ</span></div></div></td><td class="chem">4Zn + 5H₂SO₄ → 4ZnSO₄ + H₂S↑ + 4H₂O</td></tr>
+                        </tbody>
+</table>
+                </div>
+                <div class="special-grid">
+                    <div class="special-card halides">
+                        <h3>Cu и Cu₂O · Fe, FeO и Fe₃O₄</h3>
+                        <p>В этих примерах оксиды тоже выступают восстановителями. С горячей концентрированной H₂SO₄ и медь, и Cu₂O дают CuSO₄, SO₂ и воду. С концентрированной HNO₃ железо при сильном нагревании и FeO дают Fe(NO₃)₃, NO₂ и воду.</p>
+                        <p>Сравни переходы. До Fe⁺³ атом железа в металле отдаёт 3 электрона, а в FeO — только 1.</p>
+                        <p><strong>Железная окалина Fe₃O₄ = FeO·Fe₂O₃.</strong> На одну формульную единицу приходится один атом Fe(II) и два атома Fe(III). Только Fe(II) отдаёт один электрон. В результате всё железо переходит в нитрат железа(III).</p>
+                    </div>
+                    <div class="special-card peroxides">
+                        <h3>Фосфор и фосфин</h3>
+                        <p>Обе концентрированные кислоты окисляют P и PH₃ до H₃PO₄. С HNO₃ выделяется NO₂, с H₂SO₄ — SO₂.</p>
+                        <p>У простого вещества P степень окисления 0, в PH₃ она равна −3. До +5 атом фосфора отдаёт соответственно 5 и 8 электронов. Поэтому коэффициенты различаются.</p>
+                    </div>
+                </div>
+                <div class="ege-note"><strong>Пассивация</strong>На холоде обе концентрированные кислоты пассивируют Fe, Al и Cr. При нагревании реакция возможна.</div>
+                <p class="body"><strong>Почему цинк встречается несколько раз?</strong> Продукт зависит от концентрации кислоты и условий реакции. Для очень разбавленной HNO₃ подсказка — две соли в растворе без выделения газа. С концентрированной H₂SO₄ возможны разные продукты, в том числе S и H₂S.</p>
+            </div>
+        </section>
+        <section class="section" id="s4">
+            <div class="section-header">
+                <div class="section-num">4</div>
+                <h2 class="section-title">Пероксид водорода H₂O₂</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body">В H₂O₂ у кислорода степень окисления <strong>−1</strong>. Посмотри, с чем реагирует пероксид. С иодидом он принимает электроны, а с перманганатом отдаёт их.</p>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="Роль пероксида водорода в разных средах">
+                    <table class="reducer-table" style="min-width:910px">
+                        <thead><tr><th>Среда</th><th>С чем реагирует H₂O₂</th><th>Что получается из H₂O₂</th><th>Уравнение и признак реакции</th></tr></thead>
+                        <tbody style="border:3px solid #99482c">
+                            <tr><th colspan="4" scope="rowgroup" style="background:#f8e5d9;color:#99482c;font-size:19px">H₂O₂ — окислитель · O⁻¹ → O⁻²</th></tr>
+                            <tr><td>Кислая</td><td>KI · иодид калия</td><td class="product">H₂O</td><td class="chem">H₂O₂ + 2KI + H₂SO₄ → I₂ + K₂SO₄ + 2H₂O<span class="product-color">В избытке KI раствор буреет из-за выделения иода.</span></td></tr>
+                            <tr><td>Без добавления кислоты и щёлочи</td><td>Fe(OH)₂ · гидроксид железа(II)</td><td class="product">OH⁻ · в составе Fe(OH)₃</td><td class="chem">2Fe(OH)₂ + H₂O₂ → 2Fe(OH)₃↓<span class="product-color">Осадок становится бурым.</span></td></tr>
+                            <tr><td>Щелочная</td><td>Cr(OH)₃ · гидроксид хрома(III)</td><td class="product">OH⁻ · в ионном уравнении</td><td class="chem">2Cr(OH)₃ + 3H₂O₂ + 4NaOH → 2Na₂CrO₄ + 8H₂O<span class="product-color">Образуется жёлтый раствор хромата натрия.</span></td></tr>
+                        </tbody>
+                                            </table>
+                </div>
+                <h3 class="mini-title">H₂O₂ как восстановитель в реакциях с KMnO₄</h3>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="Продукты восстановления перманганата">
+                    <table class="reducer-table" style="min-width:520px">
+                        <thead><tr><th>Среда</th><th>Продукт восстановления марганца</th><th>Что видно</th></tr></thead>
+                        <tbody>
+                            <tr><td>Кислая</td><td class="chem">Mn²⁺</td><td>Фиолетовая окраска исчезает</td></tr>
+                            <tr><td>Исходно нейтральная</td><td class="chem">MnO₂↓</td><td>Бурый осадок</td></tr>
+                            <tr><td>Сильнощелочная</td><td class="chem">MnO₄²⁻</td><td>Зелёный раствор</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="special-grid">
+                    <div class="special-card halides">
+                        <h3>Когда H₂O₂ принимает электроны</h3>
+                        <p>Кислая среда · H₂O₂ + 2H⁺ + 2ē → 2H₂O</p>
+                        <p>Нейтральная и щелочная среда · H₂O₂ + 2ē → 2OH⁻</p>
+                    </div>
+                    <div class="special-card peroxides">
+                        <h3>Когда H₂O₂ отдаёт электроны</h3>
+                        <p>Во всех трёх средах выделяется <strong>O₂↑</strong>. Кислород пероксида меняет степень окисления с −1 до 0.</p>
+                    </div>
+                </div>
+                <div class="ege-note"><strong>Обе роли в одной реакции</strong>При разложении H₂O₂ часть кислорода переходит в воду, часть — в O₂. Это диспропорционирование.<div class="reaction-equation">2H₂O₂ → 2H₂O + O₂↑</div>MnO₂ ускоряет реакцию как катализатор.</div>
+            </div>
+        </section>
+ <section class="section" id="s5">
+<div class="section-header">
+<div class="section-num">5</div>
+<h2 class="section-title">Хлор и бром как окислители</h2>
+</div>
+<div class="acc-body">
+<p class="body"><strong>Хлор и бром — окислители.</strong> Каждый атом галогена принимает один электрон. Поэтому из Cl₂ получаются два иона Cl⁻, а из Br₂ — два иона Br⁻. С металлами образуются хлориды и бромиды, с сероводородом — HCl и HBr.</p>
+<div class="box" style="background:var(--p100);text-align:center"><strong>Хлор — более сильный окислитель, чем бром</strong><br/>Cl₂ &gt; Br₂</div>
+<div aria-label="Реакции галогенов с восстановителями" class="reducer-wrap" role="region" tabindex="0">
+<table class="reducer-table" style="min-width:900px">
+<thead><tr><th>Восстановитель</th><th>Что образует окислитель</th><th>Уравнение и признак реакции</th></tr></thead>
+<tbody style="border:3px solid #4b683a">
+<tr><th colspan="3" scope="rowgroup" style="background:#e7efdf;color:#4b683a;font-size:19px">Хлор Cl₂ · Cl⁰ → Cl⁻¹</th></tr>
+<tr><td>Железо · нагревание</td><td class="chem">Cl₂ + 2ē → 2Cl⁻<span class="product-color">В составе FeCl₃</span></td><td class="chem">2Fe + 3Cl₂ → 2FeCl₃<span class="product-color">Fe⁰ → Fe⁺³ · Хлорид железа(III).</span></td></tr>
+<tr><td>Бромид калия</td><td class="chem">Cl₂ + 2ē → 2Cl⁻<span class="product-color">В составе KCl</span></td><td class="chem">Cl₂ + 2KBr → 2KCl + Br₂<span class="product-color">Br⁻¹ → Br⁰ · Раствор становится оранжево-бурым.</span></td></tr>
+
+<tr><td>Хлорид железа(II)</td><td class="chem">Cl₂ + 2ē → 2Cl⁻<span class="product-color">В составе FeCl₃</span></td><td class="chem">2FeCl₂ + Cl₂ → 2FeCl₃<span class="product-color">Fe⁺² → Fe⁺³ · Образуется хлорид железа(III).</span></td></tr>
+<tr><td>Сероводород · недостаток хлора</td><td class="chem">Cl₂ + 2ē → 2Cl⁻<span class="product-color">В составе HCl</span></td><td class="chem">H₂S + Cl₂ → S↓ + 2HCl<span class="product-color">S⁻² → S⁰ · Жёлтый осадок серы.</span></td></tr>
+</tbody>
+<tbody style="border:3px solid #99482c">
+<tr><th colspan="3" scope="rowgroup" style="background:#f8e5d9;color:#99482c;font-size:19px">Бром Br₂ · Br⁰ → Br⁻¹</th></tr>
+<tr><td>Железо</td><td class="chem">Br₂ + 2ē → 2Br⁻<span class="product-color">В составе FeBr₃</span></td><td class="chem">2Fe + 3Br₂ → 2FeBr₃<span class="product-color">Fe⁰ → Fe⁺³ · Бромид железа(III).</span></td></tr>
+
+<tr><td>Бромид железа(II)</td><td class="chem">Br₂ + 2ē → 2Br⁻<span class="product-color">В составе FeBr₃</span></td><td class="chem">2FeBr₂ + Br₂ → 2FeBr₃<span class="product-color">Fe⁺² → Fe⁺³ · Образуется бромид железа(III).</span></td></tr>
+<tr><td>Сероводород · недостаток брома</td><td class="chem">Br₂ + 2ē → 2Br⁻<span class="product-color">В составе HBr</span></td><td class="chem">H₂S + Br₂ → S↓ + 2HBr<span class="product-color">S⁻² → S⁰ · Бромная вода обесцвечивается, выпадает сера.</span></td></tr>
+<tr><td>Сульфит натрия · водный раствор</td><td class="chem">Br₂ + 2ē → 2Br⁻<span class="product-color">В составе HBr</span></td><td class="chem">Na₂SO₃ + Br₂ + H₂O → Na₂SO₄ + 2HBr<span class="product-color">S⁺⁴ → S⁺⁶ · Бромная вода обесцвечивается. Образуется сульфат.</span></td></tr>
+</tbody>
+
+</table>
+</div>
+
+<p class="body"><strong>Почему хлор вытесняет бром из KBr?</strong> Хлор принимает электроны от Br⁻. В растворе образуются Cl⁻, а выделившийся Br₂ окрашивает раствор в оранжево-бурый цвет.</p><div class="ege-note"><strong>Если хлор в избытке</strong>При избытке Cl₂ в воде сера может окислиться до +6. Сам хлор по-прежнему восстанавливается до Cl⁻. Тогда в уравнении появляется серная кислота.
+                    <div class="reaction-equation">H₂S + 4Cl₂ + 4H₂O → H₂SO₄ + 8HCl</div>
+</div>
+</div>
+</section>
+        <section class="section" id="s6">
+            <div class="section-header">
+                <div class="section-num">6</div>
+                <h2 class="section-title">Гипохлориты, хлориты, хлораты и перхлораты</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body">В этих реакциях хлор в составе соли принимает электроны. Над атомами указаны степени окисления, а под реагентами показано, как они меняются.</p>
+                <h2 class="sub-title">Гипохлориты · Cl +1 → −1</h2>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation">
+                        <span class="reagent oxidant"><span>Na<span class="atom">Cl<sup>+1</sup></span>O</span><small>Окислитель<br>Cl +1 → −1</small></span>
+                        <span>+</span>
+                        <span class="reagent reductant"><span>Na₂<span class="atom">S<sup>+4</sup></span>O₃</span><small>Восстановитель<br>S +4 → +6</small></span>
+                        <span class="products">→ Na<span class="atom">Cl<sup>−1</sup></span> + Na₂<span class="atom">S<sup>+6</sup></span>O₄</span>
+                    </div>
+                    
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation">
+                        <span class="reagent oxidant"><span>Na<span class="atom">Cl<sup>+1</sup></span>O</span><small>Окислитель<br>Cl +1 → −1</small></span>
+                        <span>+</span>
+                        <span class="reagent reductant"><span>H₂<span class="atom">O<sup>−1</sup></span>₂</span><small>Восстановитель<br>O −1 → 0</small></span>
+                        <span class="products">→ Na<span class="atom">Cl<sup>−1</sup></span> + <span class="atom">O<sup>0</sup></span>₂↑ + H₂O</span>
+                    </div>
+                    
+                </div>
+                <h2 class="sub-title">Хлориты · Cl +3 → −1</h2>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation">
+                        <span class="reagent oxidant"><span>Na<span class="atom">Cl<sup>+3</sup></span>O₂</span><small>Окислитель<br>Cl +3 → −1</small></span>
+                        <span>+</span>
+                        <span class="reagent reductant"><span>2Na₂<span class="atom">S<sup>+4</sup></span>O₃</span><small>Восстановитель<br>S +4 → +6</small></span>
+                        <span class="products">→ Na<span class="atom">Cl<sup>−1</sup></span> + 2Na₂<span class="atom">S<sup>+6</sup></span>O₄</span>
+                    </div>
+                    
+                </div>
+                <h2 class="sub-title">Хлораты · Cl +5 → −1</h2>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation">
+                        <span class="reagent oxidant"><span>Na<span class="atom">Cl<sup>+5</sup></span>O₃</span><small>Окислитель<br>Cl +5 → −1</small></span>
+                        <span>+</span>
+                        <span class="reagent reductant"><span>3Na₂<span class="atom">S<sup>+4</sup></span>O₃</span><small>Восстановитель<br>S +4 → +6</small></span>
+                        <span class="products">→ Na<span class="atom">Cl<sup>−1</sup></span> + 3Na₂<span class="atom">S<sup>+6</sup></span>O₄</span>
+                    </div>
+                    
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation">
+                        <span class="reagent oxidant"><span>K<span class="atom">Cl<sup>+5</sup></span>O₃</span><small>Окислитель<br>Cl +5 → −1</small></span>
+                        <span>+</span>
+                        <span class="reagent reductant"><span>6H<span class="atom">Cl<sup>−1</sup></span></span><small>Восстановитель<br>Cl −1 → 0</small></span>
+                        <span class="products">→ K<span class="atom">Cl<sup>−1</sup></span> + 3<span class="atom">Cl<sup>0</sup></span>₂↑ + 3H₂O</span>
+                    </div>
+                    <p class="reaction-note">В этой схеме задания №29 хлор из хлората входит в KCl, а хлор из HCl выделяется в виде Cl₂. Возможны и другие продукты, в том числе ClO₂.</p>
+                </div>
+                <h2 class="sub-title">Перхлораты · Cl +7</h2>
+                <p class="body">В ионе ClO₄⁻ у хлора высшая степень окисления. В обычном водном растворе перхлораты устойчивы. Для выбора окислителя учитывай условия реакции.</p>
+            </div>
+        </section>
+        <section class="section" id="s7">
+            <div class="section-header">
+                <div class="section-num">7</div>
+                <h2 class="section-title">Восстановители и продукты их окисления</h2>
+            </div>
+            <div class="acc-body">
+                <p class="body">В таблицах собраны знакомые восстановители из конспектов по перманганатам и дихроматам. Чтобы выбрать продукт, сверься с окислителем, средой и подсказками в условии.</p>
+                <h2 class="sub-title">1. Металлы</h2>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="1. Металлы">
+                    <table class="reducer-table">
+                        <thead><tr><th>Восстановитель</th><th>Электронный переход</th><th>Продукт окисления</th></tr></thead>
+                        <tbody>
+                            <tr><td class="chem">Na, K</td><td class="transition">Me⁰ − ē → Me⁺¹</td><td class="product"><div class="product-visual"><div>Соль или щёлочь<span class="product-color">С хлором — NaCl, KCl. С водой — NaOH, KOH.</span></div></div></td></tr>
+<tr><td class="chem">Mg, Zn, Ca</td><td class="transition">Me⁰ − 2ē → Me⁺²</td><td class="product"><div class="product-visual"><div>Соль или оксид<span class="product-color">С хлором — MgCl₂, ZnCl₂, CaCl₂.</span></div></div></td></tr>
+<tr><td class="chem">Al</td><td class="transition">Al⁰ − 3ē → Al⁺³</td><td class="product"><div class="product-visual"><div>Соединения Al(III)<span class="product-color">С иодом — AlI₃.</span></div></div></td></tr>
+<tr><td class="chem">Fe</td><td class="transition">Fe⁰ − 2ē → Fe⁺²<br>Fe⁰ − 3ē → Fe⁺³</td><td class="product"><div class="product-visual"><div>FeI₂ или FeCl₃, FeBr₃<span class="product-color">С иодом — Fe(II), с хлором и бромом — Fe(III).</span></div></div></td></tr>
+<tr><td class="chem">Cu</td><td class="transition">Cu⁰ − 2ē → Cu⁺²</td><td class="product"><div class="product-visual"><span class="product-tube" style="--liquid:#4f91c4" aria-hidden="true"></span><div>Cu(NO₃)₂, CuSO₄<span class="product-color">Голубой раствор солей меди(II).</span></div></div></td></tr>
+<tr><td class="chem">Ag</td><td class="transition">Ag⁰ − ē → Ag⁺¹</td><td class="product"><div class="product-visual"><div>AgNO₃<span class="product-color">С азотной кислотой — нитрат серебра.</span></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="body"><strong>Проверь условия.</strong> На холоде концентрированные HNO₃ и H₂SO₄ пассивируют Fe, Al и Cr. В реакциях с этими кислотами медь образует соли Cu(II).</p>
+                <h2 class="sub-title">2. Соединения неметаллов в низшей степени окисления</h2>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="2. Соединения неметаллов в низшей степени окисления">
+                    <table class="reducer-table">
+                        <thead><tr><th>Восстановитель</th><th>Электронный переход</th><th>Продукт окисления</th></tr></thead>
+                        <tbody>
+                            <tr><td class="chem">HCl, хлориды</td><td class="transition">2Cl⁻¹ − 2ē → Cl₂⁰</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas chlorine-gas" aria-hidden="true"></span><div>Cl₂↑<span class="product-color">Жёлто-зелёный газ. Пример — концентрированная HCl с дихроматом.</span></div></div></td></tr>
+<tr><td class="chem">HBr, бромиды · NaBr</td><td class="transition">2Br⁻¹ − 2ē → Br₂⁰</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#a5653d"></span><div>Br₂<span class="product-color">Бурая окраска. Хлор окисляет бромид.</span></div></div></td></tr>
+<tr><td class="chem">HI, иодиды · NaI</td><td class="transition">2I⁻¹ − 2ē → I₂⁰</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#72513c"></span><div>I₂<span class="product-color">Тёмный иод. В избытке иодида раствор буреет.</span></div></div></td></tr>
+<tr><td class="chem">H₂S, сульфиды · Na₂S, гидросульфиды · NaHS</td><td class="transition">S⁻² − 2ē → S⁰</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube precipitate" style="--liquid:#f4f5ef;--solid:#e4c62f"></span><div>S↓<span class="product-color">Жёлтый осадок. При дальнейшем окислении возможен сульфат.</span></div></div></td></tr>
+<tr><td class="chem">NH₃, нитриды · Li₃N, Na₃N</td><td class="transition">2N⁻³ − 6ē → N₂⁰</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>N₂↑<span class="product-color">Бесцветный газ. Пример — окисление NH₃ кислородом без катализатора.</span></div></div></td></tr>
+<tr><td class="chem">PH₃, фосфиды · Na₃P</td><td class="transition">P⁻³ − 8ē → P⁺⁵</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#f7f7f2"></span><div>H₃PO₄ / Na₃PO₄<span class="product-color">При полном окислении. В кислой среде — кислота, в щелочной — фосфат.</span></div></div></td></tr>
+<tr><td class="chem">Силициды · Mg₂Si, Na₄Si</td><td class="transition">Si⁻⁴ − 8ē → Si⁺⁴</td><td class="product">H₂SiO₃↓ или силикат<span class="product-color">В кислой среде возможен белый осадок, в щелочной образуется силикат.</span></td></tr>
+                            <tr><td class="chem">Силан · SiH₄</td><td class="transition">4H⁻¹ − 8ē → 4H⁺¹</td><td class="product">Водород переходит в степень окисления +1<span class="product-color">В силане Si уже имеет степень окисления +4. При полном окислении электроны отдаёт водород.</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2 class="sub-title">3. Соединения с промежуточной степенью окисления</h2>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="3. Соединения с промежуточной степенью окисления">
+                    <table class="reducer-table">
+                        <thead><tr><th>Восстановитель</th><th>Электронный переход</th><th>Продукт окисления</th></tr></thead>
+                        <tbody>
+                            <tr><td class="chem">SO₂, сульфиты · Na₂SO₃, гидросульфиты · NaHSO₃</td><td class="transition">S⁺⁴ − 2ē → S⁺⁶</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#f7f7f2"></span><div>H₂SO₄ / Na₂SO₄<span class="product-color">Из SO₂ в кислой среде — H₂SO₄. Из Na₂SO₃ — Na₂SO₄.</span></div></div></td></tr>
+<tr><td class="chem">HNO₂, нитриты · NaNO₂, KNO₂</td><td class="transition">N⁺³ − 2ē → N⁺⁵</td><td class="product"><div class="product-visual"><div>HNO₃ или нитрат<span class="product-color">Из KNO₂ получается KNO₃.</span></div></div></td></tr>
+<tr><td class="chem">NO₂</td><td class="transition">N⁺⁴ − ē → N⁺⁵</td><td class="product"><div class="product-visual"><div>HNO₃ или нитрат<span class="product-color">При окислении в воде — кислота, в щелочной среде — соль.</span></div></div></td></tr>
+<tr><td class="chem">H₂O₂, пероксиды металлов · Na₂O₂</td><td class="transition">2O⁻¹ − 2ē → O₂⁰</td><td class="product"><div class="product-visual"><span class="product-tube gas rising-gas clear-gas" aria-hidden="true"></span><div>O₂↑<span class="product-color">Бесцветный газ. Например, в реакции H₂O₂ с KMnO₄.</span></div></div></td></tr>
+<tr><td class="chem">FeO, Fe₃O₄, Fe(OH)₂, FeSO₄, FeCl₂</td><td class="transition">Fe⁺² − 1ē → Fe⁺³</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#a26242"></span><div>Соединения Fe(III)<span class="product-color">В кислой среде — соль Fe(III). Fe(OH)₃ — бурый осадок.</span></div></div></td></tr>
+<tr><td class="chem">Cu₂O, CuCl</td><td class="transition">Cu⁺¹ − 1ē → Cu⁺²</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#4f91c4"></span><div>Соли Cu(II)<span class="product-color">Например, CuSO₄ в растворе имеет голубую окраску.</span></div></div></td></tr>
+<tr><td class="chem">Соли Cr(III), Cr(OH)₃</td><td class="transition">Cr⁺³ − 3ē → Cr⁺⁶</td><td class="product"><div class="product-visual"><span aria-hidden="true" class="product-tube" style="--liquid:#e4c62f"></span><div>Хроматы K₂CrO₄ / Na₂CrO₄<span class="product-color">Жёлтый раствор. Пример — H₂O₂ в щелочной среде.</span></div></div></td></tr>
+<tr><td class="chem">Соли Mn(II) · MnSO₄</td><td class="transition">Mn⁺² − 2ē → Mn⁺⁴</td><td class="product"><div class="product-visual"><span class="product-tube" style="--liquid:#624733" aria-hidden="true"></span><div>MnO₂↓<span class="product-color">Бурый осадок. Пример — реакция с KMnO₄ в нейтральной среде.</span></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2 class="sub-title">4. Простые вещества неметаллов</h2>
+                <div class="reducer-wrap" tabindex="0" role="region" aria-label="4. Простые вещества неметаллов">
+                    <table class="reducer-table">
+                        <thead><tr><th>Восстановитель</th><th>Электронный переход</th><th>Продукт окисления</th></tr></thead>
+                        <tbody>
+                            <tr><td class="chem">S</td><td class="transition">S⁰ − 6ē → S⁺⁶</td><td class="product"><div class="product-visual"><div>H₂SO₄<span class="product-color">С концентрированной HNO₃.</span></div></div></td></tr>
+<tr><td class="chem">P</td><td class="transition">P⁰ − 5ē → P⁺⁵</td><td class="product"><div class="product-visual"><div>H₃PO₄<span class="product-color">С концентрированной HNO₃.</span></div></div></td></tr>
+<tr><td class="chem">C</td><td class="transition">C⁰ − 4ē → C⁺⁴</td><td class="product"><div class="product-visual"><div>CO₂↑<span class="product-color">Бесцветный газ. При полном окислении углерода.</span></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ege-note"><strong>Один восстановитель — разные продукты</strong>Сравни две реакции серы. С концентрированной азотной кислотой сера окисляется до +6, а с концентрированной серной — до +4.
+                    <div class="reaction-equation">S + 6HNO₃ → H₂SO₄ + 6NO₂↑ + 2H₂O</div>
+                    <div class="reaction-equation">S + 2H₂SO₄ → 3SO₂↑ + 2H₂O</div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="s8">
+            <div class="section-header">
+                <div class="section-num">8</div>
+                <h2 class="section-title">Диспропорционирование и сопропорционирование</h2>
+            </div>
+            <div class="acc-body">
+                <h2 class="sub-title">Диспропорционирование · стрелки расходятся</h2>
+                <p class="body">В одной реакции часть атомов галогена принимает электроны, а другая часть отдаёт их. Поэтому Cl₂ или Br₂ выступает одновременно окислителем и восстановителем.</p>
+                <h3 class="mini-title">Холодная разбавленная щёлочь</h3>
+                <p class="body">Образуются хлорид и гипохлорит или бромид и гипобромит. Один атом принимает электрон, второй отдаёт электрон. <strong>Для получения гипобромита раствор охлаждают примерно до 0 °C.</strong> Уже при комнатной температуре может образоваться бромат.</p>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Хлор</div>
+                    <div class="reaction-equation" data-flow="split">
+                        <span><span class="atom">Cl<sup>0</sup></span>₂ + 2NaOH <span class="temp-arrow"><span>холодный</span>→</span> Na<span class="atom">Cl<sup>−1</sup></span> + Na<span class="atom">Cl<sup>+1</sup></span>O + H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · Cl 0 → −1</span><span>Окисление · Cl 0 → +1</span></div>
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Бром</div>
+                    <div class="reaction-equation" data-flow="split">
+                        <span><span class="atom">Br<sup>0</sup></span>₂ + 2NaOH <span class="temp-arrow"><span>холодный</span>→</span> Na<span class="atom">Br<sup>−1</sup></span> + Na<span class="atom">Br<sup>+1</sup></span>O + H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · Br 0 → −1</span><span>Окисление · Br 0 → +1</span></div>
+                </div>
+                <h3 class="mini-title">Горячая концентрированная щёлочь</h3>
+                <p class="body">Образуются хлорид и хлорат или бромид и бромат. На один атом, который отдаёт 5 электронов, приходится пять атомов, принимающих по одному электрону.</p>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Хлор</div>
+                    <div class="reaction-equation" data-flow="split">
+                        <span>3<span class="atom">Cl<sup>0</sup></span>₂ + 6NaOH <span class="temp-arrow"><span>горячий</span>→</span> 5Na<span class="atom">Cl<sup>−1</sup></span> + Na<span class="atom">Cl<sup>+5</sup></span>O₃ + 3H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · Cl 0 → −1</span><span>Окисление · Cl 0 → +5</span></div>
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Бром</div>
+                    <div class="reaction-equation" data-flow="split">
+                        <span>3<span class="atom">Br<sup>0</sup></span>₂ + 6NaOH <span class="temp-arrow"><span>горячий</span>→</span> 5Na<span class="atom">Br<sup>−1</sup></span> + Na<span class="atom">Br<sup>+5</sup></span>O₃ + 3H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · Br 0 → −1</span><span>Окисление · Br 0 → +5</span></div>
+                </div>
+                <h3 class="mini-title">Бурый газ NO₂ и щёлочи</h3>
+                <p class="body">В NO₂ азот имеет степень окисления +4. Без дополнительного окислителя образуются сразу две соли. В нитрите азот восстанавливается до +3, в нитрате окисляется до +5.</p>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Гидроксид кальция</div>
+                    <div class="reaction-equation" data-flow="split">
+                        <span>4<span class="atom">N<sup>+4</sup></span>O₂ + 2Ca(OH)₂ → Ca(<span class="atom">N<sup>+3</sup></span>O₂)₂ + Ca(<span class="atom">N<sup>+5</sup></span>O₃)₂ + 2H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · N +4 → +3</span><span>Окисление · N +4 → +5</span></div>
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-equation" data-flow="split">
+                        <span>2<span class="atom">N<sup>+4</sup></span>O₂ + 2KOH → K<span class="atom">N<sup>+3</sup></span>O₂ + K<span class="atom">N<sup>+5</sup></span>O₃ + H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>Восстановление · N +4 → +3</span><span>Окисление · N +4 → +5</span></div>
+                </div>
+                <h2 class="sub-title">Сопропорционирование · стрелки сходятся</h2>
+                <p class="body">Один элемент входит в два реагента с разными степенями окисления. В продукте оба переходят в одну промежуточную степень.</p>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Сероводород и сернистый газ</div>
+                    <div class="reaction-equation" data-flow="join">
+                        <span>2H₂<span class="atom">S<sup>−2</sup></span> + <span class="atom">S<sup>+4</sup></span>O₂ → 3<span class="atom">S<sup>0</sup></span>↓ + 2H₂O</span>
+                    </div>
+                    <div class="flow-notes"><span>H₂S — восстановитель · S −2 → 0</span><span>SO₂ — окислитель · S +4 → 0</span></div>
+                </div>
+                <div class="reaction-card chlorine-example">
+                    <div class="reaction-label">Железо и хлорид железа(III)</div>
+                    <div class="reaction-equation" data-flow="join">
+                        <span><span class="atom">Fe<sup>0</sup></span> + 2<span class="atom">Fe<sup>+3</sup></span>Cl₃ → 3<span class="atom">Fe<sup>+2</sup></span>Cl₂</span>
+                    </div>
+                    <div class="flow-notes"><span>Fe — восстановитель · Fe 0 → +2</span><span>FeCl₃ — окислитель · Fe +3 → +2</span></div>
+                </div>
+                <p class="body">В первом примере из двух соединений серы образуется простое вещество S. Во втором железо из обоих реагентов входит в состав FeCl₂.</p>
+            </div>
+        </section>
+        <div class="zad-section" id="s9">
+            <div class="zad-hdr">
+                <div class="zad-hdr-num">9</div>
+                <div class="zad-hdr-title">Линия 29 · Тренажёр по ОВР · 35 заданий</div>
+            </div>
+            <div class="zad-card tr-card" id="tr-card">
+                <div id="tr-task">
+                    <div class="tr-top"><span class="zad-chip num" id="tr-id"></span><span class="tr-count" id="tr-count"></span></div>
+                    <div class="tr-line"><div class="tr-line-fill" id="tr-line"></div></div>
+                    <div class="tr-cond" id="tr-cond"></div>
+                    <label class="tr-label" for="tr-input">Введите уравнение с коэффициентами. Можно писать строчными буквами. Сохраняйте индексы и скобки.</label>
+                    <input class="tr-input" id="tr-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Пример: 2H2 + O2 = 2H2O">
+                    <div class="tr-preview" id="tr-preview"></div>
+                    <div class="tr-msg" id="tr-msg" aria-live="polite"></div>
+                    <div class="tr-btns"><button class="tr-btn" id="tr-check">Проверить</button><button class="tr-btn" id="tr-next">Следующее →</button></div>
+                    <div class="tr-sol" id="tr-sol"></div>
+                </div>
+                <div id="tr-final"></div>
+            </div>
+        </div>
+    </main>
+
+    <button id="back-top" type="button" aria-label="Наверх" title="Наверх">↑</button>
+
+    <script>
+        const _HIST_KEY = 'ovrOther_history';
+        function _todayStr() { return new Date().toISOString().slice(0, 10); }
+        function _getHist() {
+            try { return JSON.parse(localStorage.getItem(_HIST_KEY)) || []; } catch (error) { return []; }
+        }
+        function _saveHist(history) {
+            const cut = new Date();
+            cut.setDate(cut.getDate() - 5);
+            const cutoff = cut.toISOString().slice(0, 10);
+            try { localStorage.setItem(_HIST_KEY, JSON.stringify(history.filter(item => item.d >= cutoff))); } catch (error) {}
+        }
+        function updateStreak() {
+            const history = _getHist();
+            const today = _todayStr();
+            const days = [];
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date.toISOString().slice(0, 10));
+            }
+            const streak = document.getElementById('tb-streak');
+            streak.innerHTML = '';
+            days.forEach(day => {
+                const dot = document.createElement('div');
+                dot.className = 'tb-day';
+                const entry = history.find(item => item.d === day);
+                if (entry && entry.b && entry.b.length > 0) dot.classList.add('done');
+                if (day === today) dot.classList.add('today');
+                streak.appendChild(dot);
+            });
+            const active = new Set(history.filter(item => item.b && item.b.length).map(item => item.d));
+            const current = new Date();
+            if (!active.has(today)) current.setDate(current.getDate() - 1);
+            let count = 0;
+            while (active.has(current.toISOString().slice(0, 10))) {
+                count++;
+                current.setDate(current.getDate() - 1);
+            }
+            document.getElementById('tb-days').textContent = count + (count % 10 === 1 && count % 100 !== 11 ? ' день' : count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14) ? ' дня' : ' дней') + ' подряд';
+        }
+        function _markDay() {
+            const history = _getHist();
+            const today = _todayStr();
+            if (!history.find(item => item.d === today)) {
+                history.push({ d: today, b: ['ovrOther'] });
+                _saveHist(history);
+            }
+            updateStreak();
+        }
+
+        function expandTopbar() { document.getElementById('topbar').classList.remove('collapsed'); }
+        function toggleTopbar(event) {
+            event.stopPropagation();
+            document.getElementById('topbar').classList.toggle('collapsed');
+        }
+        function openMenu() {
+            document.getElementById('menu-overlay').classList.add('open');
+            document.getElementById('menu-panel').classList.add('open');
+        }
+        function closeMenu() {
+            document.getElementById('menu-overlay').classList.remove('open');
+            document.getElementById('menu-panel').classList.remove('open');
+        }
+        function mpGo(event, id) {
+            event.preventDefault();
+            closeMenu();
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        function clearAll() {
+            closeMenu();
+            askConfirm('Сбросить статистику и доску? Результаты тренажёра и рисунки на доске удалятся.', 'Сбросить', () => {
+                try {
+                    Object.keys(localStorage).filter(key => key.indexOf('ovrOther') === 0).forEach(key => localStorage.removeItem(key));
+                } catch (error) {}
+                location.reload();
+            });
+        }
+        function askConfirm(text, yes, onYes) {
+            const box = document.createElement('div');
+            box.className = 'ask-ov';
+            box.innerHTML = '<div class="ask" role="dialog" aria-modal="true"><p></p><div><button type="button" class="ask-no">Отмена</button><button type="button" class="ask-yes"></button></div></div>';
+            box.querySelector('p').textContent = text;
+            box.querySelector('.ask-yes').textContent = yes;
+            const close = () => box.remove();
+            box.onclick = event => { if (event.target === box) close(); };
+            box.querySelector('.ask-no').onclick = close;
+            box.querySelector('.ask-yes').onclick = () => { close(); onYes(); };
+            document.body.appendChild(box);
+            box.querySelector('.ask-no').focus();
+        }
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+        document.getElementById('back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        function updateScroll() {
+            const root = document.documentElement;
+            const available = root.scrollHeight - root.clientHeight;
+            const percent = available > 0 ? root.scrollTop / available * 100 : 0;
+            document.getElementById('back-top').classList.toggle('visible', percent > 8);
+        }
+        function trackReading() {
+            const root = document.documentElement;
+            const distance = root.scrollHeight - root.clientHeight;
+            const percent = distance > 0 ? Math.min(100, Math.round(root.scrollTop / distance * 100)) : 100;
+            document.getElementById('pf').style.width = percent + '%';
+            document.getElementById('tb-pf').style.width = percent + '%';
+            document.getElementById('tb-lbl').textContent = percent + '%';
+        }
+        trackReading();
+        window.addEventListener('scroll', trackReading, { passive: true });
+        window.addEventListener('resize', trackReading);
+        window.addEventListener('scroll', updateScroll, { passive: true });
+        window.addEventListener('resize', updateScroll);
+        _markDay();
+        updateScroll();
+    </script>
+
+    <canvas id="draw-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;touch-action:none"></canvas>
+    <canvas id="laser-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:81;touch-action:none"></canvas>
+    <div id="draw-color-panel" style="display:none">
+        <button class="dp-btn" id="btn-pencil" onclick="dtSetMode('pen')" title="Карандаш"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
+        <button class="dp-btn" id="btn-eraser" onclick="dtSetMode('erase')" title="Ластик"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20l-5-5 11-11 7 7-9 9zM8 9l7 7M12 20h9"/></svg></button>
+        <i class="dp-sep"></i>
+        <button class="dt-color on" data-color="#914B42" onclick="dtSetColor(this)" title="Бордовый" style="background:#914B42"></button>
+        <button class="dt-color" data-color="#1f2430" onclick="dtSetColor(this)" title="Чёрный" style="background:#1f2430"></button>
+        <button class="dt-color" data-color="#777B54" onclick="dtSetColor(this)" title="Оливковый" style="background:#777B54"></button>
+        <button class="dt-color" data-color="#3d5a80" onclick="dtSetColor(this)" title="Синий" style="background:#3d5a80"></button>
+        <button class="dt-color" data-color="#b7862f" onclick="dtSetColor(this)" title="Охра" style="background:#b7862f"></button>
+        <i class="dp-sep"></i>
+        <input type="range" id="tb-draw-size" min="1" max="12" value="3" title="Толщина" oninput="dtSetSize(+this.value)">
+        <button class="dp-btn" onclick="dtUndo()" title="Отменить"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/></svg></button>
+        <button class="dp-btn" onclick="clearCanvas()" title="Стереть рисунки"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+        <button class="dp-btn" onclick="dtSetMode('off')" title="Закончить рисование"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div id="wb">
+        <div id="wb-bar">
+            <button class="wb-btn" onclick="wbClose()" title="Закрыть доску [Esc]"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Закрыть</span></button>
+            <div class="wb-group">
+                <button class="wb-tool" id="wbt-pen" onclick="wbSetTool('pen')" title="Перо"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
+                <button class="wb-tool" id="wbt-highlight" onclick="wbSetTool('highlight')" title="Выделитель"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-2-2 9-9 4 4-9 9-2-2zM7 13l-3 5h5l2-1M4 21h16"/></svg></button>
+                <button class="wb-tool" id="wbt-erase" onclick="wbSetTool('erase')" title="Ластик"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20l-5-5 11-11 7 7-9 9zM8 9l7 7M12 20h9"/></svg></button>
+            </div>
+            <div class="wb-group">
+                <button class="wb-tool" id="wbt-line" onclick="wbSetTool('line')" title="Линия"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/></svg></button>
+                <button class="wb-tool" id="wbt-arrow" onclick="wbSetTool('arrow')" title="Стрелка реакции"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button>
+                <button class="wb-tool" id="wbt-rect" onclick="wbSetTool('rect')" title="Прямоугольник"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button>
+            </div>
+            <div class="wb-group">
+                <button class="wb-col" data-color="#914B42" onclick="wbSetColor(this.dataset.color)" title="Бордовый" style="background:#914B42"></button>
+                <button class="wb-col" data-color="#1f2430" onclick="wbSetColor(this.dataset.color)" title="Чёрный" style="background:#1f2430"></button>
+                <button class="wb-col" data-color="#777B54" onclick="wbSetColor(this.dataset.color)" title="Оливковый" style="background:#777B54"></button>
+                <button class="wb-col" data-color="#3d5a80" onclick="wbSetColor(this.dataset.color)" title="Синий" style="background:#3d5a80"></button>
+                <button class="wb-col" data-color="#b7862f" onclick="wbSetColor(this.dataset.color)" title="Охра" style="background:#b7862f"></button>
+            </div>
+            <div class="wb-group"><input type="range" id="wb-sz-range" min="1" max="12" value="2" title="Толщина" oninput="wbSetSize(+this.value)"></div>
+            <div class="wb-group"><select id="wb-bg" title="Фон доски" onchange="wbSetBg(this.value)"><option value="grid">Клетка</option><option value="lines">Линейка</option><option value="dots">Точки</option><option value="blank">Чистый лист</option></select></div>
+            <div class="wb-group">
+                <button class="wb-tool" onclick="wbPage(-1)" title="Предыдущая страница"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <span id="wb-page">1 / 1</span>
+                <button class="wb-tool" onclick="wbPage(1)" title="Следующая страница"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                <button class="wb-tool" onclick="wbAddPage()" title="Новая страница"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <button class="wb-tool" id="wb-del" onclick="wbDelPage()" title="Удалить страницу"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div>
+            <div class="wb-group">
+                <button class="wb-tool" onclick="wbUndo()" title="Отменить [Ctrl+Z]"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/></svg></button>
+                <button class="wb-btn" onclick="wbClear()" title="Очистить страницу">Очистить</button>
+            </div>
+            <button class="wb-btn" onclick="wbSave()" title="Сохранить картинкой"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Сохранить</span></button>
+            <button class="wb-btn" id="wb-mode-btn" onclick="wbToggleMode()" title="Доска рядом с конспектом"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span>Рядом</span></button>
+        </div>
+        <div id="wb-area"><div id="wb-sheet"><canvas id="wb-canvas"></canvas><canvas id="wb-live"></canvas></div></div>
+    </div>
+
+    <script>
+        (function(){
+            const dc = document.getElementById('draw-canvas');
+            const ctx = dc.getContext('2d');
+            let drawing = false, mode = 'pen', sz = 3;
+            let history = [], histMax = 25;
+            function saveSnap() {
+                if (history.length >= histMax) history.shift();
+                history.push(ctx.getImageData(0, 0, dc.width, dc.height));
+            }
+            window.dtSaveSnap = saveSnap;
+            window.dtUndo = function(){ if (history.length) ctx.putImageData(history.pop(), 0, 0); };
+            function resize() {
+                dc.width = window.innerWidth;
+                dc.height = window.innerHeight;
+                history = [];
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            function pos(event) {
+                const point = event.touches ? event.touches[0] : event;
+                return { x: point.clientX, y: point.clientY };
+            }
+            let color = '#914B42';
+            function applyCtx(isErase) {
+                ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
+                ctx.strokeStyle = color;
+                ctx.lineWidth = isErase ? sz * 5 : sz;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+            }
+            function isPencil(event) {
+                return event.isPrimary && (event.pointerType === 'pen' || event.pointerType === 'mouse' || event.pointerType === 'touch');
+            }
+            let lastX = 0, lastY = 0;
+            function startDraw(event) {
+                if (!isPencil(event)) return;
+                if (!dc.classList.contains('pen-mode') && !dc.classList.contains('erase-mode')) return;
+                dc.setPointerCapture(event.pointerId);
+                saveSnap();
+                drawing = true;
+                const point = pos(event);
+                lastX = point.x;
+                lastY = point.y;
+                ctx.beginPath();
+                ctx.moveTo(point.x, point.y);
+                applyCtx(mode === 'erase');
+            }
+            function moveDraw(event) {
+                if (!drawing || !isPencil(event)) return;
+                const point = pos(event);
+                ctx.quadraticCurveTo(lastX, lastY, (point.x + lastX) / 2, (point.y + lastY) / 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo((point.x + lastX) / 2, (point.y + lastY) / 2);
+                lastX = point.x;
+                lastY = point.y;
+            }
+            function endDraw() { drawing = false; }
+            dc.addEventListener('pointerdown', startDraw);
+            dc.addEventListener('pointermove', moveDraw);
+            dc.addEventListener('pointerup', endDraw);
+            dc.addEventListener('pointercancel', endDraw);
+            window.dtSetMode = function(nextMode) {
+                mode = nextMode;
+                dc.classList.toggle('pen-mode', nextMode === 'pen');
+                dc.classList.toggle('erase-mode', nextMode === 'erase');
+                if (nextMode === 'pen') {
+                    dc.style.pointerEvents = 'all';
+                    dc.style.cursor = 'crosshair';
+                    document.getElementById('draw-color-panel').style.display = 'flex';
+                } else if (nextMode === 'erase') {
+                    dc.style.pointerEvents = 'all';
+                    dc.style.cursor = 'cell';
+                    document.getElementById('draw-color-panel').style.display = 'flex';
+                } else {
+                    dc.style.pointerEvents = 'none';
+                    dc.style.cursor = '';
+                    document.getElementById('draw-color-panel').style.display = 'none';
+                }
+                document.getElementById('tb-draw-toggle')?.classList.toggle('active', nextMode !== 'off');
+                document.getElementById('btn-pencil')?.classList.toggle('active', nextMode === 'pen');
+                document.getElementById('btn-eraser')?.classList.toggle('active', nextMode === 'erase');
+            };
+            window.dtSetColor = function(element) {
+                const nextColor = typeof element === 'string' ? element : element.dataset.color;
+                color = nextColor;
+                document.querySelectorAll('.dt-color').forEach(item => item.classList.toggle('on', item.dataset.color === nextColor));
+                dtSetMode('pen');
+            };
+            window.dtSetSize = function(size) { sz = size; };
+            window.dtClearAll = function() { ctx.clearRect(0, 0, dc.width, dc.height); };
+        })();
+
+        (function(){
+            const $ = id => document.getElementById(id);
+            const wb = $('wb'), area = $('wb-area'), sheet = $('wb-sheet'), base = $('wb-canvas'), live = $('wb-live');
+            const bx = base.getContext('2d'), lx = live.getContext('2d');
+            const KEY = 'ovrOther_wb_v2', H = 2400;
+            let data = { pages: [[]], cur: 0, bg: 'grid', w: 0 }, tool = 'pen', color = '#914B42', sz = 2, obj = null, side = false, W = 0, dpr = 1;
+            try {
+                const value = JSON.parse(localStorage.getItem(KEY));
+                if (value && Array.isArray(value.pages) && value.pages.length) data = value;
+            } catch (error) {}
+            const page = () => data.pages[data.cur];
+            function save() {
+                try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (error) {}
+            }
+            function paint(context, object) {
+                if (object.t === 'clear') {
+                    context.clearRect(0, 0, W, H);
+                    return;
+                }
+                const points = object.p, first = points[0], last = points[points.length - 1];
+                context.save();
+                context.lineCap = 'round';
+                context.lineJoin = 'round';
+                context.strokeStyle = context.fillStyle = object.c;
+                context.lineWidth = object.s;
+                if (object.t === 'erase') {
+                    context.globalCompositeOperation = 'destination-out';
+                    context.lineWidth = object.s * 8;
+                }
+                if (object.t === 'highlight') {
+                    context.globalAlpha = .3;
+                    context.lineWidth = Math.max(object.s * 5, 14);
+                    context.lineCap = 'butt';
+                }
+                context.beginPath();
+                if (object.t === 'rect') context.rect(first[0], first[1], last[0] - first[0], last[1] - first[1]);
+                else if (object.t === 'line' || object.t === 'arrow') {
+                    context.moveTo(first[0], first[1]);
+                    context.lineTo(last[0], last[1]);
+                } else if (points.length < 2) {
+                    context.moveTo(first[0], first[1]);
+                    context.lineTo(first[0] + .1, first[1]);
+                } else {
+                    context.moveTo(first[0], first[1]);
+                    for (let i = 1; i < points.length - 1; i++) context.quadraticCurveTo(points[i][0], points[i][1], (points[i][0] + points[i + 1][0]) / 2, (points[i][1] + points[i + 1][1]) / 2);
+                    context.lineTo(last[0], last[1]);
+                }
+                context.stroke();
+                if (object.t === 'arrow') {
+                    const angle = Math.atan2(last[1] - first[1], last[0] - first[0]), size = 9 + object.s * 2.2;
+                    context.beginPath();
+                    context.moveTo(last[0] - size * Math.cos(angle - .45), last[1] - size * Math.sin(angle - .45));
+                    context.lineTo(last[0], last[1]);
+                    context.lineTo(last[0] - size * Math.cos(angle + .45), last[1] - size * Math.sin(angle + .45));
+                    context.stroke();
+                }
+                context.restore();
+            }
+            function redraw() {
+                bx.clearRect(0, 0, W, H);
+                page().forEach(object => paint(bx, object));
+                lx.clearRect(0, 0, W, H);
+                $('wb-page').textContent = (data.cur + 1) + ' / ' + data.pages.length;
+                sheet.className = 'bg-' + data.bg;
+                $('wb-bg').value = data.bg;
+            }
+            function resize() {
+                W = data.w = Math.max(area.clientWidth, data.w || 0);
+                dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(16e6 / (W * H)));
+                sheet.style.width = W + 'px';
+                sheet.style.height = H + 'px';
+                [base, live].forEach(canvas => {
+                    canvas.width = W * dpr;
+                    canvas.height = H * dpr;
+                    canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+                });
+                redraw();
+            }
+            const point = event => {
+                const rect = live.getBoundingClientRect();
+                return [Math.round((event.clientX - rect.left) * 10) / 10, Math.round((event.clientY - rect.top) * 10) / 10];
+            };
+            const isShape = () => tool === 'line' || tool === 'arrow' || tool === 'rect';
+            live.addEventListener('pointerdown', event => {
+                if (event.button > 0) return;
+                event.preventDefault();
+                live.setPointerCapture(event.pointerId);
+                obj = { t: tool, c: color, s: sz, p: [point(event)] };
+            });
+            live.addEventListener('pointermove', event => {
+                if (!obj) return;
+                event.preventDefault();
+                const nextPoint = point(event);
+                if (isShape()) obj.p[1] = nextPoint;
+                else obj.p.push(nextPoint);
+                if (obj.t === 'erase') paint(bx, Object.assign({}, obj, { p: obj.p.slice(-2) }));
+                else {
+                    lx.clearRect(0, 0, W, H);
+                    paint(lx, obj);
+                }
+            });
+            function finish() {
+                if (!obj) return;
+                if (!isShape() || obj.p.length > 1) {
+                    page().push(obj);
+                    if (obj.t !== 'erase') paint(bx, obj);
+                    save();
+                }
+                lx.clearRect(0, 0, W, H);
+                obj = null;
+            }
+            live.addEventListener('pointerup', finish);
+            live.addEventListener('pointercancel', finish);
+            window.wbSetTool = nextTool => {
+                tool = nextTool;
+                document.querySelectorAll('.wb-tool[id^="wbt-"]').forEach(element => element.classList.toggle('on', element.id === 'wbt-' + nextTool));
+                live.style.cursor = nextTool === 'erase' ? 'cell' : 'crosshair';
+            };
+            window.wbSetColor = nextColor => {
+                color = nextColor;
+                document.querySelectorAll('.wb-col').forEach(element => element.classList.toggle('on', element.dataset.color === nextColor));
+                if (tool === 'erase') wbSetTool('pen');
+            };
+            window.wbSetSize = size => { sz = size; };
+            window.wbSetBg = background => { data.bg = background; redraw(); save(); };
+            window.wbUndo = () => { page().pop(); redraw(); save(); };
+            window.wbClear = () => {
+                if (!page().length || page()[page().length - 1].t === 'clear') return;
+                page().push({ t: 'clear', p: [] });
+                redraw();
+                save();
+            };
+            window.wbPage = direction => {
+                const next = data.cur + direction;
+                if (next < 0 || next >= data.pages.length) return;
+                data.cur = next;
+                redraw();
+                save();
+            };
+            window.wbAddPage = () => {
+                data.pages.splice(++data.cur, 0, []);
+                redraw();
+                save();
+                area.scrollTop = 0;
+            };
+            window.wbDelPage = () => {
+                data.pages.splice(data.cur, 1);
+                if (!data.pages.length) data.pages.push([]);
+                data.cur = Math.min(data.cur, data.pages.length - 1);
+                redraw();
+                save();
+            };
+            function paintBg(context, width, height) {
+                context.fillStyle = '#fff';
+                context.fillRect(0, 0, width, height);
+                context.fillStyle = '#e3e6d8';
+                if (data.bg === 'grid' || data.bg === 'lines') {
+                    const step = data.bg === 'grid' ? 28 : 34;
+                    for (let y = step - 1; y < height; y += step) context.fillRect(0, y, width, 1);
+                    if (data.bg === 'grid') for (let x = step - 1; x < width; x += step) context.fillRect(x, 0, 1, height);
+                } else if (data.bg === 'dots') {
+                    context.fillStyle = '#c9cdb8';
+                    for (let x = 14; x < width; x += 28) for (let y = 14; y < height; y += 28) {
+                        context.beginPath();
+                        context.arc(x, y, 1.3, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                }
+            }
+            window.wbSave = () => {
+                let height = area.clientHeight;
+                page().forEach(object => object.p.forEach(point => { height = Math.max(height, point[1] + 60); }));
+                height = Math.min(height, H);
+                const output = document.createElement('canvas');
+                output.width = W * dpr;
+                output.height = height * dpr;
+                const context = output.getContext('2d');
+                context.setTransform(dpr, 0, 0, dpr, 0, 0);
+                paintBg(context, W, height);
+                context.drawImage(base, 0, 0, W, H);
+                const link = document.createElement('a');
+                link.href = output.toDataURL('image/png');
+                link.download = 'доска-' + (data.cur + 1) + '.png';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            };
+            window.wbOpen = () => {
+                if (typeof dtSetMode === 'function') dtSetMode('off');
+                wb.classList.add('wb-open');
+                $('wb-toggle-btn').classList.add('active');
+                wbSetColor(color);
+                wbSetTool(tool);
+                resize();
+            };
+            window.wbClose = () => {
+                finish();
+                save();
+                wb.classList.remove('wb-open');
+                $('wb-toggle-btn').classList.remove('active');
+            };
+            window.wbToggleMode = () => {
+                side = !side;
+                wb.classList.toggle('side', side);
+                $('wb-mode-btn').querySelector('span').textContent = side ? 'На весь экран' : 'Рядом';
+                setTimeout(resize, 50);
+            };
+            window.addEventListener('resize', () => { if (wb.classList.contains('wb-open')) resize(); });
+            document.addEventListener('keydown', event => {
+                if (event.target.matches('input,textarea,select')) return;
+                if (event.key.toLowerCase() === 'w' && !event.ctrlKey && !event.metaKey) {
+                    if (wb.classList.contains('wb-open')) wbClose();
+                    else wbOpen();
+                }
+                if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && wb.classList.contains('wb-open')) {
+                    event.preventDefault();
+                    wbUndo();
+                }
+            });
+        })();
+
+        window.setTool = function(tool) {
+            if (typeof dtSetMode !== 'function') return;
+            const open = document.getElementById('draw-color-panel').style.display !== 'none';
+            dtSetMode(open ? 'off' : (tool === 'pencil' ? 'pen' : 'erase'));
+        };
+        window.clearCanvas = function() { if (typeof dtClearAll === 'function') dtClearAll(); };
+        document.addEventListener('keydown', event => {
+            if (event.target.matches('input,textarea')) return;
+            if (event.key.toLowerCase() === 'p') {
+                event.preventDefault();
+                setTool('pencil');
+            }
+            if (event.key === 'Escape') {
+                if (typeof dtSetMode === 'function') dtSetMode('off');
+                if (document.getElementById('wb')?.classList.contains('wb-open')) wbClose();
+            }
+        });
+    </script>
+    <script>
+        function drawOxidationArrows(equation) {
+            const origin = equation.getBoundingClientRect();
+            const atoms = [...equation.querySelectorAll('.atom')].map(atom => {
+                const rect = atom.getBoundingClientRect();
+                return {x: rect.left + rect.width / 2 - origin.left,
+                        top: rect.top - origin.top - 20, bottom: rect.bottom - origin.top + 2};
+            });
+            const svg = equation.querySelector('.arrows');
+            svg.replaceChildren();
+            const routes = equation.dataset.flow === 'split'
+                ? [[atoms[0], atoms[1], -1], [atoms[0], atoms[2], 1]]
+                : equation.dataset.flow === 'join'
+                    ? [[atoms[0], atoms[2], 1], [atoms[1], atoms[2], -1]]
+                    : [[atoms[0], atoms[2], -1], [atoms[1], atoms[3], 1]];
+            for (const [start, end, direction] of routes) {
+                const edge = direction < 0 ? 'top' : 'bottom';
+                const x = end.x, y = end[edge];
+                const curve = 46 * direction;
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', ['M',start.x,start[edge],'C',start.x+28,start[edge]+curve,x-28,y+curve,x,y,
+                    'M',x-14,y+direction*5,'L',x,y,'L',x-2,y+direction*14].join(' '));
+                path.setAttribute('fill','none');
+                path.setAttribute('stroke','#d52323');
+                path.setAttribute('stroke-width','2.6');
+                path.setAttribute('stroke-linecap','round');
+                path.setAttribute('stroke-linejoin','round');
+                svg.append(path);
+            }
+        }
+        const reactionObserver = new ResizeObserver(entries => {
+            for (const entry of entries) drawOxidationArrows(entry.target);
+        });
+        document.querySelectorAll('#s6 .reaction-equation, #s8 .reaction-equation').forEach(equation => {
+            equation.insertAdjacentHTML('beforeend','<svg class="arrows" aria-hidden="true"></svg>');
+            reactionObserver.observe(equation);
+            drawOxidationArrows(equation);
+        });
+    </script>
+    <script>
+        const TR_TASKS = [
+    {
+        "id": "81632",
+        "c": "\n\n<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>азотная кислота, гидрокарбонат аммония, нитрат магния, оксид железа(II), нитрит калия, пероксид натрия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите два вещества, окислительно-восстановительная реакция между которыми приводит к образованию окрашенного раствора одной соли и сопровождается выделением газа. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс (запишите уравнения процессов окисления и восстановления), укажите окислитель и восстановитель.</p>\n\n\n\n\n \n\n",
+        "s": "<p>4HNO<sub>3</sub> + FeO → Fe(NO<sub>3</sub>)<sub>3</sub> + NO<sub>2</sub> + 2H<sub>2</sub>O</p>\n<p>Fe<sup>+2</sup> ­­– 1ē → Fe<sup>+3</sup>   | 1  <br>N<sup>+5</sup> + 1ē → N<sup>+4</sup>    | 1  <br> <br>Fe<sup>+2</sup> (или FeO) является восстановителем<br>N<sup>+5</sup> (или HNO<sub>3</sub>) является окислителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "4HNO3+FeO=Fe(NO3)3+NO2+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25446",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>азотная кислота, гидрокарбонат калия, оксид серы(IV), гидроксид кальция, перманганат натрия, гидроксокарбонат меди(II)</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция, сопровождающаяся выделением газа. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>SO<sub>2</sub> + 2HNO<sub>3</sub> → H<sub>2</sub>SO<sub>4</sub> + 2NO<sub>2</sub></p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>     | 2</p>\n\n<p>S<sup>+4</sup> – 2ē → S<sup>+6</sup>    | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>SO<sub>2</sub> (S<sup>+4</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "SO2+2HNO3=H2SO4+2NO2"
+        ],
+        "list": []
+    },
+    {
+        "id": "74231",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>азотная кислота, гидроксид алюминия, сульфид меди(II), фосфин, гидроксид бария, гидросульфат калия</strong><strong>.</strong> Допустимо использование водных растворов веществ. </p>\n<p>Из предложенного перечня выберите окислитель и восстановитель, реакция между которыми в соответствующей среде приводит к образованию бесцветного раствора. В качестве среды для протекания реакции можно использовать воду или вещество, приведённое в перечне. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс (запишите уравнения процессов окисления и восстановления), укажите окислитель и восстановитель.</p>",
+        "s": "<p>PH<sub>3</sub> + 8HNO<sub>3</sub> → H<sub>3</sub>PO<sub>4</sub> + 8NO<sub>2</sub> + 4H<sub>2</sub>O </p>\n<p>P<sup>–3</sup> – 8ē → P<sup>+5</sup>      | 1<br>N<sup>+5</sup> + ē → N<sup>+4</sup>       | 8 </p>\n<p>P<sup>–3 </sup>(или PH<sub>3</sub>) является восстановителем<br>N<sup>+5</sup> (или HNO<sub>3</sub>) является окислителем</p><p><strong>Источник</strong>: ФИПИ</p>",
+        "ok": [
+            "PH3+8HNO3=H3PO4+8NO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "43103",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>гидрокарбонат калия, нитрат алюминия, оксид фосфора(V), азотная кислота, сульфид меди(II), гидроксид бария</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, окислительно-восстановительная реакция между которыми приводит к образованию окрашенного раствора. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>CuS + 8HNO<sub>3</sub> → CuSO<sub>4</sub> + 8NO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>      | 8     <br>S<strong>–</strong><sup>2</sup> <strong>–</strong> 8ē → S<sup>+6</sup>     | 1 </p>\n<p>N<sup>+5</sup> (HNO<sub>3</sub>) является окислителем<br>S<sup>-2</sup> (CuS) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "CuS+8HNO3=CuSO4+8NO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25363",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>ацетат калия, оксид железа(III), йодид натрия, хлорид бария, хлорид цинка, азотная кислота</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием простого вещества и выделением бурого газа. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2NaI + 4HNO<sub>3</sub> → I<sub>2</sub> + 2NO<sub>2</sub> + 2NaNO<sub>3</sub> + 2H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>   | 2</p>\n\n<p>2I<sup>–1</sup> – 2ē → I<sub>2</sub><sup>0</sup>   | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>NaI (I<sup>–1</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "2NaI+4HNO3=I2+2NO2+2NaNO3+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25397",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>оксид хрома(VI), хлорид железа(II), азотная кислота, аммиак, йод, фторид аммония</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием кислоты. При этом одна молекула восстановителя отдает десять электронов. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>I<sub>2</sub> + 10HNO<sub>3</sub> → 2HIO<sub>3</sub> + 10NO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>       | 10</p>\n\n<p>I<sub>2</sub><sup>0</sup> – 10ē → 2I<sup>+5</sup>    | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>I<sub>2</sub> (I<sub>2</sub>0) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "I2+10HNO3=2HIO3+10NO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25353",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>гидрокарбонат магния, оксид кремния(IV), нитрат аммония, серная кислота, графит, фосфин</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием двух газов. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>C + 2H<sub>2</sub>SO<sub>4</sub> → CO<sub>2</sub> + 2SO<sub>2</sub> + 2H<sub>2</sub>O</p>\n<p>S<sup>+6</sup> + 2ē → S<sup>+4</sup>   | 2</p>\n\n<p>C<sup>0</sup> – 4ē → C<sup>+4</sup>     | 1</p>\n\n<p>H<sub>2</sub>SO<sub>4</sub> (S<sup>+6</sup>) — окислитель</p>\n\n<p>C (C<sup>0</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "C+2H2SO4=CO2+2SO2+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "43536",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:<br><strong>перманганат калия, фосфин, серная кислота, нитрат лития, гидроксид железа(III), гидроксид лития.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня веществ выберите вещества, между которыми может протекать окислительно-восстановительная реакция. В ходе этой реакции одна молекула окислителя принимает два электрона. В ответе запишите уравнение окислительно-восстановительной реакции с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>PH<sub>3</sub> + 4H<sub>2</sub>SO<sub>4</sub> → H<sub>3</sub>PO<sub>4</sub> + 4SO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>1 | P<sup>–3</sup> – 8ē → P<sup>+5</sup>       </p>\n<p>4 | S<sup>+6</sup><strong> </strong>+ 2ē <strong>→ </strong>S<sup>+4</sup></p>\n<p>S<sup>+6</sup> (H<sub>2</sub>SO<sub>4</sub>) является окислителем</p>\n<p>P<sup>–3</sup> (PH<sub>3</sub>) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "PH3+4H2SO4=H3PO4+4SO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "63778",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>пероксид натрия, иодид калия, силикат калия, нитрит калия, серная кислота, гидрокарбонат кальция.</strong> Допустимо использование воды в качестве среды протекания реакции.</p>\n<p>Из предложенного перечня выберите вещества, окислительно-восстановительная реакция между которыми сопровождается выделением газа и образованием окрашенного простого вещества. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>8KI + 5H<sub>2</sub>SO<sub>4</sub> → 4I<sub>2</sub> + H<sub>2</sub>S + 4K<sub>2</sub>SO<sub>4</sub> + 4H<sub>2</sub>O</p>\n<p>4 | 2I<sup>–</sup> – 2ē → I<sub>2</sub><sup>0<br></sup>1 | S<sup>+6</sup> + 8ē → S<sup>–2</sup></p>\n<p>I<sup>–</sup> (или KI) является восстановителем.<br>S<sup>+6</sup> (или H<sub>2</sub>SO<sub>4</sub>) является окислителем</p><p><strong>Источник</strong>: ФИПИ</p>",
+        "ok": [
+            "8KI+5H2SO4=4I2+H2S+4K2SO4+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "42978",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>бром, фосфин, силикат калия, сульфат железа(II), дихромат калия, серная кислота</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня веществ выберите вещества, окислительно-восстановительная реакция между которыми приводит к образованию раствора только одной соли и выделению газа. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2FeSO<sub>4</sub> + 2H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + SO<sub>2</sub> + 2H<sub>2</sub>O</p>\n<p>S<sup>+6 </sup>­­+ 2ē → S<sup>+4</sup>      | 1     <br>Fe<sup>+2</sup> – ē → Fe<sup>+3</sup>     | 2 </p>\n<p>S<sup>+</sup><sup>6</sup> (H<sub>2</sub>SO<sub>4</sub>) является окислителем<br>Fe<sup>+2</sup> (FeSO<sub>4</sub>) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2FeSO4+2H2SO4=Fe2(SO4)3+SO2+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25389",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>бромид кальция, гидрофосфат аммония, перманганат калия, серная кислота, нитрат калия, медь</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с выделением бурого газа и без выпадения осадка. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Cu + 2KNO<sub>3</sub> + 2H<sub>2</sub>SO<sub>4</sub> → CuSO<sub>4</sub> + 2NO<sub>2</sub> + K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>      | 2</p>\n<p>Cu<sup>0</sup> – 2ē → Cu<sup>+2</sup>   | 1</p>\n<p>KNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n<p>Cu (Cu<sup>0</sup>) — восстановитель</p><p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Cu+2KNO3+2H2SO4=CuSO4+2NO2+K2SO4+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25471",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>хлорат калия, сульфит кальция, перманганат калия, хлороводород, гидроксид железа(III), оксид марганца(II</strong>). Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция, сопровождающаяся выделением газа. В ходе реакции образуется раствор, содержащий только одну соль. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>KClO<sub>3</sub> + 6HCl → 3Cl<sub>2</sub> + KCl + 3H<sub>2</sub>O</p>\n<p>Cl<sup>+5</sup> + 6ē → Cl<sup>–1</sup>      | 1</p>\n\n<p>2Cl<sup>–</sup> – 2ē → Cl<sub>2</sub><sup>0</sup>      | 3</p>\n\n<p>KClO<sub>3</sub> (Cl<sup>+5</sup>) — окислитель</p>\n\n<p>HCl (Cl<sup>–1</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "KClO3+6HCl=3Cl2+KCl+3H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "43948",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>фосфор, оксид углерода(II), пероксид водорода, раствор хлорной кислоты, нитрат аммония, гидрокарбонат калия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня веществ выберите вещества, окислительно-восстановительная реакция между которыми приводит к образованию раствора двух кислот. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>8P + 5HClO<sub>4</sub> + 12H<sub>2</sub>O→ 8H<sub>3</sub>PO<sub>4</sub> + 5HCl</p>\n<p>Cl<sup>+7</sup> ­­+ 8ē → Cl<sup>–1</sup>   | 5    <br>P<sup>0</sup> – 5ē → P<sup>+5</sup>       | 8</p>\n<p>Cl<sup>+7</sup> (или HClO<sub>4</sub>) является окислителем<br>P является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "8P+5HClO4+12H2O=8H3PO4+5HCl"
+        ],
+        "list": []
+    },
+    {
+        "id": "77967",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>хлор, азотная кислота, гидроксид натрия, гидроксид железа(II), гидрофосфат натрия, сульфид цинка.</strong><strong> </strong>Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещество-окислитель и вещество-восстановитель, реакция между которыми в соответствующей среде протекает с образованием амфотерного гидроксида и соли. В качестве среды для протекания реакции используйте воду или третье вещество из приведенных в перечне. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс (запишите уравнения процессов окисления и восстановления), укажите окислитель и восстановитель.</p>",
+        "s": "<p>2Fe(OH)<sub>2</sub> + Cl<sub>2</sub> + 2NaOH → 2Fe(OH)<sub>3</sub> + 2NaCl </p>\n<p>Cl<sub>2</sub><sup>0 </sup>+ 2ē → 2Cl<sup>–</sup>  | 1<br>Fe<sup>+2 </sup>– ē → Fe<sup>+3</sup>     | 2 </p>\n<p>Fe<sup>+2 </sup>(или Fe(OH)<sub>2</sub>) является восстановителем<br>Cl<sub>2</sub><sup>0 </sup>является окислителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2Fe(OH)2+Cl2+2NaOH=2Fe(OH)3+2NaCl"
+        ],
+        "list": []
+    },
+    {
+        "id": "25448",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>сероводород, хлор, сульфат меди(II), гидроксид марганца(II), йодид серебра(I), гидроксид натрия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием двух кислот. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>H<sub>2</sub>S + 4Cl<sub>2</sub> + 4H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub> + 8HCl</p>\n<p>Cl<sub>2</sub><sup>0</sup> + 2ē → 2Cl<sup>–</sup><sup>1</sup>    | 4</p>\n\n<p>S<sup>–2</sup> – 8ē → S<sup>+6</sup>         | 1</p>\n\n<p>Cl<sub>2</sub> (Cl<sub>2</sub><sup>0</sup>) — окислитель</p>\n\n<p>H<sub>2</sub>S (S<sup>–2</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "H2S+4Cl2+4H2O=H2SO4+8HCl"
+        ],
+        "list": []
+    },
+    {
+        "id": "42759",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: <br><strong>оксид марганца(IV), оксид хрома(III), сероводород, гидроксид калия, серная кислота, хлор</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми может протекать окислительно-восстановительная реакция. Данная реакция протекает в щелочной среде, в результате образуется вещество жёлтого цвета. В ответе запишите уравнение окислительно-восстановительной реакции с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Cr<sub>2</sub>O<sub>3</sub> + 3Cl<sub>2</sub> + 10KOH → 2K<sub>2</sub>CrO<sub>4</sub> + 6KCl + 5H<sub>2</sub>O </p>\n<p>2Cr<sup>+3</sup> ­­– 6ē → 2Cr<sup>+6</sup>    |  1    <br>Cl<sub>2</sub><sup>0</sup> + 2ē → 2Cl<sup>–1</sup>       |  3</p>\n<p>Cr<sup>+3</sup> (или Cr<sub>2</sub>O<sub>3</sub>) является восстановителем<br>Cl<sub>2</sub><sup>0</sup> (или Cl<sub>2</sub>) является окислителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "Cr2O3+3Cl2+10KOH=2K2CrO4+6KCl+5H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25427",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>пероксид водорода, гидроксид железа(III), хлор, сульфит аммония, бром, гидроксид натрия.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция, в ходе которой образуются соль и кислота. Образования осадка и выделения газа при этом не наблюдается. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>(NH<sub>4</sub>)<sub>2</sub>SO<sub>3</sub> + Cl<sub>2</sub> + H<sub>2</sub>O → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> + 2HCl</p>\n<p>Cl<sub>2</sub><sup>0</sup> + 2ē → 2Cl<sup>–1</sup>   | 1 </p>\n\n<p>S<sup>+4</sup> – 2ē → S<sup>+6</sup>        | 1</p>\n\n<p>Cl<sub>2</sub> (Cl<sub>2</sub><sup>0</sup>) — окислитель</p>\n\n<p>(NH<sub>4</sub>)<sub>2</sub>SO<sub>3 </sub>(S<sup>+4</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "(NH4)2SO3+Cl2+H2O=(NH4)2SO4+2HCl"
+        ],
+        "list": []
+    },
+    {
+        "id": "77955",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>гидроксид калия, дихромат калия, гидрофосфат калия, бром, нитрит калия, фосфин.</strong><strong> </strong>Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещество-окислитель и вещество-восстановитель, реакция между которыми в соответствующей среде протекает с образованием одной соли и одной кислоты. В качестве среды для протекания реакции используйте воду или третье вещество из приведенных в перечне. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс (запишите уравнения процессов окисления и восстановления), укажите окислитель и восстановитель.</p>",
+        "s": "<p>KNO<sub>2</sub> + Br<sub>2</sub> + H<sub>2</sub>O → KNO<sub>3</sub> + 2HBr </p>\n<p>Br<sub>2</sub><sup>0</sup> + 2ē → 2Br<sup>–</sup>     | 1<br>N<sup>+3 </sup>­­– 2ē → N<sup>+5</sup>      | 1 </p>\n<p>N<sup>+3 </sup>(или KNO<sub>2</sub>) является восстановителем<br>Br<sub>2</sub><sup>0</sup> является окислителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "KNO2+Br2+H2O=KNO3+2HBr"
+        ],
+        "list": []
+    },
+    {
+        "id": "43811",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>нитрат алюминия, бром, нитрат бария, оксид серы(IV), гидроксид хрома(III), гидрокарбонат калия.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, окислительно-восстановительная реакция между которыми протекает с образованием раствора двух кислот. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>SO<sub>2</sub> + Br<sub>2</sub> + 2H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub> + 2HBr</p>\n<p>1 | Br<sub>2</sub><sup>0</sup> + 2ē → 2Br<sup>–1 </sup>     </p>\n<p>1 | S<sup>+4</sup> – 2ē → S<sup>+6</sup>     </p>\n<p>Br<sub>2</sub><sup>0</sup> является окислителем<br>S<sup>+4</sup> (SO<sub>2</sub>) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "SO2+Br2+2H2O=H2SO4+2HBr"
+        ],
+        "list": []
+    },
+    {
+        "id": "81483",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>бромид лития, нитрат меди(II), пероксид водорода, нитрит калия, хромат калия, серная кислота.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещество-окислитель и вещество-восстановитель, реакция между которыми в соответствующей среде приводит к образованию окрашенного простого вещества и раствора только одной соли; образование осадка или газа в ходе реакции не происходит. В качестве среды для протекания реакции используйте воду или третье вещество из приведенных в перечне. В ответе запишите уравнение только одной из возможных  окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс (запишите уравнения процессов окисления и восстановления), укажите окислитель и восстановитель.</p>",
+        "s": "<p>2LiBr + H<sub>2</sub>O<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> → Li<sub>2</sub>SO<sub>4</sub> + Br<sub>2</sub> + 2H<sub>2</sub>O<br><br>2O<sup>–</sup> + 2ē → 2O<sup>–2</sup>    | 1<br>2Br<sup>–</sup> ­­– 2ē → Br<sub>2</sub><sup>0</sup>    | 1 <br>      <br>O<sup>–</sup> (или H<sub>2</sub>O<sub>2</sub>) является окислителем<br>Br<sup>–</sup> (или LiBr) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2LiBr+H2O2+H2SO4=Li2SO4+Br2+2H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "44702",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>пероксид водорода, гидроксид железа(II), серная кислота, перманганат калия, дигидрофосфат магния, гидроксид калия.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещество-окислитель и вещество-восстановитель, реакция между которыми в соответствующей среде протекает с образованием раствора только одной соли. В качестве среды для протекания реакции можно использовать ещё одно из веществ, приведённых в перечне, или воду. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Запишите уравнения процессов окисления и восстановления, составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2Fe(OH)<sub>2</sub> + H<sub>2</sub>O<sub>2</sub> + 3H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 6H<sub>2</sub>O</p>\n<p>Fe<sup>+2 </sup>–­­ ē → Fe<sup>+3</sup>        | 2   <br>2O<sup>–1</sup> + 2ē → 2O<sup>–2</sup>    | 1<br>  <br>O<sup>–1</sup> (или H<sub>2</sub>O<sub>2</sub>) является окислителем.<br>Fe<sup>+2 </sup> (или Fe(OH)<sub>2</sub>) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2Fe(OH)2+H2O2+3H2SO4=Fe2(SO4)3+6H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25467",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>пероксид водорода, силикат натрия, гидроксид хрома(III), бромоводород, гидроксид натрия, оксид марганца(II)</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием раствора желтого цвета. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2Cr(OH)<sub>3</sub> + 3H<sub>2</sub>O<sub>2</sub> + 4NaOH → 2Na<sub>2</sub>CrO<sub>4</sub> + 8H<sub>2</sub>O</p>\n<p>2O⁻<sup>1</sup> + 2ē → 2O⁻<sup>2</sup>    | 3</p>\n\n<p>Cr<sup>+3</sup> – 3ē → Cr<sup>+6</sup>      | 2</p>\n\n<p>H<sub>2</sub>O<sub>2</sub> (O⁻<sup>1</sup>) — окислитель</p>\n\n<p>Cr(OH)<sub>3</sub> (Cr<sup>+3</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "2Cr(OH)3+3H2O2+4NaOH=2Na2CrO4+8H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25431",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>нитрат магния, гидросульфат натрия, оксид меди(I), пероксид водорода, гидроксид хрома(III), серная кислота (разб.)</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми может протекать окислительно-восстановительная реакция, сопровождающаяся растворением твердого вещества и изменением окраски раствора на голубую. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Cu<sub>2</sub>O + H<sub>2</sub>O<sub>2</sub> + 2H<sub>2</sub>SO<sub>4</sub> → 2CuSO<sub>4</sub> + 3H<sub>2</sub>O</p>\n<p>2O<sup>–1</sup> + 2ē → 2O<sup>–2</sup>         | 1</p>\n\n<p>2Cu<sup>+1</sup> – 2ē → 2Cu<sup>+2</sup>     | 1</p>\n\n<p>H<sub>2</sub>O<sub>2</sub> (O<sup>–1</sup>) — окислитель</p>\n\n<p>Cu<sub>2</sub>O (Cu<sup>+1</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Cu2O+H2O2+2H2SO4=2CuSO4+3H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "45917",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>гидроксид железа(II), гидроксид натрия, оксид серы(VI), фторид лития, хлорид меди(II), бром.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми может протекать окислительно-восстановительная реакция. Окислителем и восстановителем в этой реакции является одно и то же вещество. В ответе запишите уравнение окислительно-восстановительной реакции с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Br<sub>2</sub> + 2NaOH → NaBrO + NaBr + H<sub>2</sub>O</p>\n<p>1 | Br<sup>0</sup> + 1ē → Br<sup>–1</sup>      <br>1 | Br<sup>0</sup> – 1ē → Br<sup>+1</sup>    </p>\n<p>Br<sup>0</sup> является и окислителем, и восстановителем (допустимо образование бромата натрия).</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "Br2+2NaOH=NaBrO+NaBr+H2O",
+            "3Br2+6NaOH=NaBrO3+5NaBr+3H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "45273",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ:</p>\n<p><strong>фосфат кальция, гидроксид калия, оксид азота(IV), фтороводород, перманганат калия, оксид серы(IV).</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми может протекать окислительно-восстановительная реакция. Окислителем и восстановителем в этой реакции является одно и то же вещество. В ответе запишите уравнение окислительно-восстановительной реакции с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2NO<sub>2</sub> + 2KOH → KNO<sub>2</sub> + KNO<sub>3</sub> + H<sub>2</sub>O</p>\n<p>1 | N<sup>+4</sup> + 1ē → N<sup>+3</sup>      <br>1 | N<sup>+4</sup> – 1ē → N<sup>+5</sup>   </p>\n<p>N<sup>+4</sup> (NO<sub>2</sub>) является и восстановителем, и окислителем.</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2NO2+2KOH=KNO2+KNO3+H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25302",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>азотная кислота, гидроксид железа(II), хлорат калия, ацетат серебра(I), оксид хрома(III), сероводород</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми может протекать окислительно-восстановительная реакция, в ходе которой выделяется бурый газ и образуется соль. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Fe(OH)<sub>2</sub> + 4HNO<sub>3</sub> → Fe(NO<sub>3</sub>)<sub>3</sub> + NO<sub>2</sub> + 3H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>    | 1</p>\n\n<p>Fe<sup>+2</sup> – ē →Fe<sup>+3</sup>   | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>Fe(OH)<sub>2</sub> (Fe<sup>+2</sup>) — восстановитель </p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Fe(OH)2+4HNO3=Fe(NO3)3+NO2+3H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25259",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>перманганат калия, йодоводород, гидроксид бария, серная кислота, сульфит аммония, гидрофосфат натрия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием простого вещества и выделением газа. При этом атом-окислитель восстанавливается до низшей степени окисления. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>H<sub>2</sub>SO<sub>4</sub> + 8HI → H<sub>2</sub>S + 4I<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>S<sup>+6</sup> + 8ē → S<sup>–2</sup>   | 1</p>\n\n<p>2I<sup>–1</sup> – 2ē → I<sub>2</sub><sup>0</sup>    | 4</p>\n\n<p>H<sub>2</sub>SO<sub>4</sub> (S<sup>+6</sup>) — окислитель</p>\n\n<p>HI (I<sup>–1</sup>) — восстановитель </p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "H2SO4+8HI=H2S+4I2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "45953",
+        "c": "<p>Для выполнения задания используйте следующий перечень веществ: </p>\n<p><strong>бром, фосфин, карбонат калия, гидроксид хрома(III), гидроксид калия, раствор хлорной кислоты.</strong> Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещество-окислитель и вещество-восстановитель, реакция между которыми в соответствующей среде протекает с образованием окрашенного в жёлтый цвет раствора двух солей. В качестве среды для протекания реакции можно использовать ещё одно из веществ, приведённых<br>в перечне, или воду. В ответе запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Запишите<br>уравнения процессов окисления и восстановления, составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2Cr(OH)<sub>3</sub> + 3Br<sub>2</sub> + 10KOH → 2K<sub>2</sub>CrO<sub>4</sub> + 6KBr + 8H<sub>2</sub>O<br><br>Br<sub>2</sub><sup>0</sup> ­­+ 2ē → 2Br<sup>–</sup>      | 3<br>Cr<sup>+3</sup> – 3ē → Cr<sup>+6</sup>       | 2<br>  <br>Br<sub>2</sub> является окислителем<br>Cr<sup>+3</sup> (или Cr(OH)<sub>3</sub>) является восстановителем</p><p><strong>Источник</strong>: Сборник Добротина Д. Ю.</p>",
+        "ok": [
+            "2Cr(OH)3+3Br2+10KOH=2K2CrO4+6KBr+8H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25367",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>сульфид серебра(I), азотная кислота, перманганат калия, сульфат аммония, ацетат стронция, нитрат железа(III)</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с выделением бурого газа. Образование простого вещества при этом не происходит. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Ag<sub>2</sub>S + 8HNO<sub>3</sub> → Ag<sub>2</sub>SO<sub>4</sub> + 8NO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>   | 8</p>\n\n<p>S<sup>–2</sup> – 8ē → S<sup>+6</sup>  | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>Ag<sub>2</sub>S (S<sup>–2</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Ag2S+8HNO3=Ag2SO4+8NO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25310",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>пероксид водорода, гидроксид железа(II), перманганат калия, дигидрофосфат магния, серная кислота, гидроксид калия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием единственной соли и воды. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2Fe(OH)<sub>2</sub> + H<sub>2</sub>O<sub>2</sub> + 3H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 6H<sub>2</sub>O</p>\n<p>2O<sup>–1</sup> + 2ē → 2O<sup>–2</sup>   | 1</p>\n\n<p>Fe<sup>+2</sup> – ē → Fe<sup>+3</sup>       | 2</p>\n\n<p>H<sub>2</sub>O<sub>2</sub> (O<sup>–1</sup>) — окислитель</p>\n\n<p>Fe(OH)<sub>2</sub> (Fe<sup>+2</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "2Fe(OH)2+H2O2+3H2SO4=Fe2(SO4)3+6H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25243",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>хромат калия, оксид серы(IV), нитрит калия, хлор, ацетат серебра(I), хлорид кальция</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием бесцветного раствора, содержащего только кислоты. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Cl<sub>2</sub> + SO<sub>2</sub> + 2H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub> + 2HCl</p>\n<p>Cl<sub>2</sub><sup>0</sup> + 2ē → 2Cl<sup>-1</sup>  | 1</p>\n\n<p>S<sup>+4</sup> – 2ē → S<sup>+6</sup>       | 1</p>\n\n<p>Cl<sub>2</sub> (Cl<sub>2</sub><sup>0</sup>) — окислитель</p>\n\n<p>SO<sub>2</sub> (S<sup>+4</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Cl2+SO2+2H2O=H2SO4+2HCl"
+        ],
+        "list": []
+    },
+    {
+        "id": "25401",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>серная кислота, гидросульфат аммония, фосфин, сульфид меди(II), гидроксид бария, гидроксид хрома(III</strong>). Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция с образованием раствора бесцветной кислоты. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>PH<sub>3</sub> + 4H<sub>2</sub>SO<sub>4</sub> → H<sub>3</sub>PO<sub>4</sub> + 4SO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>S<sup>+6</sup> + 2ē → S<sup>+4</sup>     | 4</p>\n\n<p>P<sup>–3</sup> – 8ē → P<sup>+5</sup>     | 1</p>\n\n<p>H<sub>2</sub>SO<sub>4</sub> (S<sup>+6</sup>) — окислитель</p>\n\n<p>PH<sub>3</sub> (P<sup>–3</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "PH3+4H2SO4=H3PO4+4SO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25339",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>сульфид меди(II), сера, цинк, азотная кислота, гидрокарбонат аммония, ацетат кальция</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция, в результате которой образуется окрашенный раствор и выделяется бурый газ. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>CuS + 8HNO<sub>3</sub> → CuSO<sub>4</sub> + 8NO<sub>2</sub> + 4H<sub>2</sub>O</p>\n<p>N<sup>+5</sup> + ē → N<sup>+4</sup>    | 8</p>\n\n<p>S<sup>–2</sup> – 8ē → S<sup>+6</sup>   | 1</p>\n\n<p>HNO<sub>3</sub> (N<sup>+5</sup>) — окислитель</p>\n\n<p>CuS (S<sup>–2</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "CuS+8HNO3=CuSO4+8NO2+4H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25458",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>сульфат алюминия, хлор, гидроксид калия, гидрокарбонат натрия, хлорид хрома(III), дихромат аммония</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите три вещества, между которыми протекает окислительно-восстановительная реакция с образованием желтого раствора. Выделение газа и образование осадка при этом не наблюдается. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>2CrCl<sub>3</sub> + 3Cl<sub>2</sub> + 16KOH → 2K<sub>2</sub>CrO<sub>4</sub> + 12KCl + 8H<sub>2</sub>O</p>\n<p>Cl<sub>2</sub><sup>0</sup> + 2ē → 2Cl<sup>–1</sup>      | 3</p>\n<p>Cr<sup>+3</sup> – 3ē → Cr<sup>+6</sup>       | 2</p>\n<p>Cl<sub>2</sub> (Cl<sub>2</sub><sup>0</sup>) — окислитель</p>\n<p>CrCl<sub>3</sub> (Cr<sup>+3</sup>) — восстановитель</p><p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "2CrCl3+3Cl2+16KOH=2K2CrO4+12KCl+8H2O"
+        ],
+        "list": []
+    },
+    {
+        "id": "25231",
+        "c": "<p>Для выполнения заданий используйте следующий перечень веществ:</p>\n<p><strong>серная кислота, гидрокарбонат бария, сульфат калия, оксид меди(I), оксид марганца(IV), гидроксид калия</strong>. Допустимо использование водных растворов веществ.</p>\n<p>Из предложенного перечня выберите вещества, между которыми протекает окислительно-восстановительная реакция, сопровождающаяся выделением газа. В ответ запишите уравнение только одной из возможных окислительно-восстановительных реакций с участием выбранных веществ. Составьте электронный баланс, укажите окислитель и восстановитель.</p>",
+        "s": "<p>Cu<sub>2</sub>O + 3H<sub>2</sub>SO<sub>4</sub> → 2CuSO<sub>4</sub> + SO<sub>2</sub> + 3H<sub>2</sub>O</p>\n<p>S<sup>+6</sup> + 2ē → S<sup>+4</sup>              | 1</p>\n\n<p>2Cu<sup>+1</sup> – 2ē → 2Cu<sup>+2</sup>     | 1</p>\n\n<p>H<sub>2</sub>SO<sub>4</sub> (S<sup>+6</sup>) — окислитель</p>\n\n<p>Cu<sub>2</sub>O (Cu<sup>+1</sup>) — восстановитель</p>\n<p><strong>Источник</strong>: Реальное задание ЕГЭ (собрано Ермолаевым И. С.)</p>",
+        "ok": [
+            "Cu2O+3H2SO4=2CuSO4+SO2+3H2O"
+        ],
+        "list": []
+    }
+];
+        const TR_LOOK = {'а':'a','в':'b','е':'e','к':'k','м':'m','н':'h','о':'o','р':'p','с':'c','т':'t','х':'x'};
+        function trClean(s) {
+            return s.replace(/\(\s*конц\.?\s*\)/gi, '').replace(/[₀-₉]/g, d => d.charCodeAt(0) - 8320)
+                .replace(/[АВЕКМНОРСТХавекмнорстх]/g, c => c === c.toUpperCase() ? TR_LOOK[c.toLowerCase()].toUpperCase() : TR_LOOK[c])
+                .replace(/[↑↓\s]/g, '').replace(/(-+>|=+>|—>|–>|→|⟶|⇒|➝|=+)/g, '>');
+        }
+        // Compare the written formulas, including the positions of indices and parentheses.
+        const acceptedFormulas = new Set(TR_TASKS.flatMap(task =>
+            task.ok.flatMap(answer => answer.split(/[+=]/).map(term => term.replace(/^\d+/, '').toLowerCase()))
+        ));
+        function trParse(text) {
+            const sides = trClean(text).split('>');
+            if (sides.length !== 2 || !sides[0] || !sides[1]) return { err: 'Напишите обе части уравнения и стрелку между ними: →, -> или =.' };
+            const out = [];
+            for (const side of sides) {
+                const map = {};
+                for (const term of side.split('+')) {
+                    const [, coefficient, writtenFormula] = term.match(/^(\d*)(.*)$/);
+                    const formula = writtenFormula.toLowerCase();
+                    if (!term) return { err: 'Проверьте знаки «+» между веществами.' };
+                    if (!acceptedFormulas.has(formula)) {
+                        return { err: 'Проверьте формулу «' + writtenFormula + '». Проверьте символы элементов, индексы и скобки.' };
+                    }
+                    if (coefficient.startsWith('0') || !Number.isSafeInteger(Number(coefficient || 1))) {
+                        return { err: 'Коэффициент должен быть положительным целым числом без ведущих нулей.' };
+                    }
+                    if (Object.hasOwn(map, formula)) return { err: 'Одно и то же вещество записано дважды в одной части уравнения.' };
+                    map[formula] = Number(coefficient || 1);
+                }
+                out.push(map);
+            }
+            return { L: out[0], R: out[1] };
+        }
+        const trSame = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(key => key in b);
+        function trJudge(task, user) {
+            const variants = task.ok.map(answer => trParse(answer));
+            const species = variant => trSame(variant.L, user.L) && trSame(variant.R, user.R);
+            for (const variant of variants) {
+                if (species(variant) && ['L', 'R'].every(side => Object.keys(variant[side]).every(key => variant[side][key] === user[side][key]))) return { ok: true };
+            }
+            const near = variants.find(species);
+            if (near) {
+                const ratios = [];
+                ['L', 'R'].forEach(side => Object.keys(near[side]).forEach(key => ratios.push(user[side][key] / near[side][key])));
+                if (ratios[0] > 1 && ratios.every(value => value === ratios[0])) return { msg: 'Вещества верные, но коэффициенты нужно сократить до наименьших.' };
+                return { msg: 'Вещества верные, проверьте коэффициенты.' };
+            }
+            const same = variants.some(variant => trSame(variant.L, user.L));
+            if (same) return { msg: 'Исходные вещества верные, проверьте продукты реакции.' };
+            const water = 'h2o', noWater = object => { const copy = Object.assign({}, object); delete copy[water]; return copy; };
+            if (variants.some(variant => trSame(noWater(variant.L), noWater(user.L)))) return { msg: 'Проверьте, нужна ли вода среди исходных веществ.' };
+            return { msg: 'Проверьте исходные вещества: взяты не те или не все.' };
+        }
+        function trPretty(text) {
+            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return escaped.replace(/(-+&gt;|=+&gt;|=+)/g, ' → ')
+                .replace(/([A-Za-zА-Яа-я)\]])(\d+)/g, '$1<sub>$2</sub>')
+                .replace(/\s*\+\s*/g, ' + ').replace(/\s*→\s*/g, ' → ');
+        }
+        function trConfetti() {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const box = document.createElement('div');
+            box.className = 'fin-confetti';
+            const colors = ['#777B54', '#D9A441', '#914B42', '#4a7c59', '#C7CBA5', '#E7C2A6'];
+            for (let n = 0; n < 90; n++) {
+                const piece = document.createElement('i');
+                piece.style.cssText = 'left:' + Math.random() * 100 + '%;background:' + colors[n % colors.length] + ';animation-delay:' + Math.random() * .9 + 's;animation-duration:' + (2.2 + Math.random() * 1.6) + 's;--dx:' + (Math.random() * 160 - 80) + 'px';
+                box.appendChild(piece);
+            }
+            document.body.appendChild(box);
+            setTimeout(() => box.remove(), 5000);
+        }
+        const trStores = {};
+        function trainerStore(storageKey) {
+            if (!trStores[storageKey]) {
+                try { trStores[storageKey] = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (error) { trStores[storageKey] = {}; }
+            }
+            return trStores[storageKey];
+        }
+        function trainerSave(storageKey) {
+            try { localStorage.setItem(storageKey, JSON.stringify(trStores[storageKey])); } catch (error) {}
+        }
+        function makeTrainer(tasks, prefix = 'tr', storageKey = 'ovrOther_tr_v1', header = 'Линия 29') {
+            const el = id => document.getElementById(prefix + '-' + id);
+            const store = trainerStore(storageKey), save = () => trainerSave(storageKey);
+            const fresh = () => ({ q: tasks.map((_, index) => index), copy: [], pos: 0, added: false, done: false, ans: '', miss: 0, mistakes: 0, errs: [] });
+            function state() {
+                const current = store.tr;
+                if (!current || !Array.isArray(current.q) || !current.q.every(index => tasks[index])) store.tr = fresh();
+                return store.tr;
+            }
+            function solved() {
+                const current = state();
+                return new Set(current.q.slice(0, current.pos + (current.done ? 1 : 0))).size;
+            }
+            function count(current) {
+                el('count').textContent = 'Задание ' + (current.pos + 1) + ' из ' + current.q.length + (current.copy[current.pos] ? ' · повтор' : '');
+            }
+            function finalHTML(current) {
+                const all = tasks.length, bad = current.errs.length, first = all - bad, percent = Math.round(first / all * 100);
+                const title = !bad ? 'Идеально!' : percent >= 80 ? 'Отличный результат!' : 'Тренажёр пройден!';
+                const firstTry = 'С первой попытки решено ' + first + ' из ' + all + '.';
+                let text = bad ? firstTry : 'Все ' + all + ' заданий решены с первой попытки.';
+                if (bad && Number.isInteger(current.mistakes)) {
+                    const forms = { one: 'ошибку', few: 'ошибки', many: 'ошибок' };
+                    const word = forms[new Intl.PluralRules('ru').select(current.mistakes)];
+                    text += ' Вы исправили ' + current.mistakes + ' ' + word + '.';
+                }
+                const stat = (number, label, className) => '<div class="fin-stat ' + className + '"><b>' + number + '</b><span>' + label + '</span></div>';
+                return '<div class="fin">' +
+                    '<div class="fin-hero"><div class="fin-icon"><svg class="fin-flask" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.800 3h10.400a2 2 0 001.800-3l-5-9V3M7.500 15h9"/></svg></div><h3>' + title + '</h3><p>' + text + '</p></div>' +
+                    '<div class="fin-ring" style="--pct:' + percent + '%"><div><b>' + percent + '%</b><span>с первого раза</span></div></div>' +
+                    '<div class="fin-stats">' + stat(all, 'заданий решено', '') + stat(first, 'с первого раза', 'good') + stat(bad, 'с ошибками', bad ? 'bad' : '') + '</div>' +
+                    (bad ? '<div class="fin-errs"><span>Задания с повтором</span>' + current.errs.map(index => '<em>Задание ' + (index + 1) + '</em>').join('') + '</div>' : '') +
+                    '<button class="tr-btn fin-btn">Пройти заново</button></div>';
+            }
+            function render() {
+                const current = state(), finished = current.pos >= current.q.length;
+                el('task').style.display = finished ? 'none' : '';
+                el('final').style.display = finished ? '' : 'none';
+                if (finished) {
+                    el('final').innerHTML = finalHTML(current);
+                    el('final').querySelector('.fin-btn').onclick = restart;
+                    return;
+                }
+                const task = tasks[current.q[current.pos]], input = el('input');
+                el('id').textContent = header + (current.pos >= 25 && current.pos < 35 ? ' · Смешанное повторение' : '');
+                count(current);
+                el('line').style.width = (current.pos + (current.done ? 1 : 0)) / current.q.length * 100 + '%';
+                el('cond').innerHTML = task.c;
+                input.value = current.done ? current.ans : '';
+                input.readOnly = current.done;
+                input.className = 'tr-input' + (current.done ? ' good' : '');
+                el('preview').innerHTML = trPretty(input.value);
+                el('msg').className = 'tr-msg' + (current.done ? ' good' : '');
+                el('msg').textContent = current.done ? 'Верно!' : '';
+                el('check').style.display = current.done ? 'none' : '';
+                el('next').style.display = current.done ? '' : 'none';
+                el('sol').style.display = current.done ? '' : 'none';
+                el('sol').innerHTML = current.done ? task.s : '';
+            }
+            function check() {
+                const current = state();
+                if (current.done || current.pos >= current.q.length) return;
+                const input = el('input'), msg = el('msg');
+                const fail = text => { input.className = 'tr-input bad'; msg.className = 'tr-msg bad'; msg.textContent = text; input.focus(); };
+                if (!input.value.trim()) return fail('Сначала напишите уравнение реакции.');
+                const user = trParse(input.value);
+                const index = current.q[current.pos];
+                const result = user.err ? { msg: user.err } : trJudge(tasks[index], user);
+                if (!result.ok) {
+                    if (Number.isInteger(current.mistakes)) current.mistakes++;
+                    current.miss = (current.miss || 0) + 1;
+                    if (!current.added) {
+                        current.added = true;
+                        current.copy[current.q.length] = true;
+                        current.q.push(index);
+                        if (!current.errs.includes(index)) current.errs.push(index);
+                        count(current);
+                        el('line').style.width = current.pos / current.q.length * 100 + '%';
+                    }
+                    save();
+                    return fail(result.msg + ' Попробуйте ещё раз.');
+                }
+                current.done = true;
+                current.ans = input.value;
+                save();
+                _markDay();
+                render();
+                trackReading();
+            }
+            const toCard = () => el('card').scrollIntoView({ behavior: 'smooth' });
+            function next() {
+                const current = state();
+                if (!current.done) return;
+                current.pos++;
+                current.done = false;
+                current.added = false;
+                current.ans = '';
+                current.miss = 0;
+                save();
+                render();
+                trackReading();
+                toCard();
+                if (current.pos >= current.q.length) trConfetti();
+            }
+            function restart() {
+                store.tr = fresh();
+                save();
+                render();
+                trackReading();
+                toCard();
+            }
+            function typed() {
+                el('preview').innerHTML = trPretty(el('input').value);
+                el('input').classList.remove('bad');
+                el('msg').textContent = '';
+            }
+            el('check').onclick = check;
+            el('next').onclick = next;
+            el('input').addEventListener('input', typed);
+            el('input').addEventListener('keydown', event => {
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                if (state().done) next(); else check();
+            });
+            return { render, solved, state, reset: restart };
+        }
+        function addPrintSheet(tasks, title, afterId) {
+            const line = number => '<div class="ps-line"></div>'.repeat(number);
+            const sheet = document.createElement('div');
+            sheet.className = 'print-sheet';
+            sheet.innerHTML = tasks.map((task, index) => '<div class="ps-task"><div class="ps-num">Задание ' + (index + 1) + ' · ' + title + '</div>' + task.c + line(3) + '</div>').join('');
+            document.getElementById(afterId).after(sheet);
+        }
+        const ovrTrainer = makeTrainer(TR_TASKS);
+        ovrTrainer.render();
+        addPrintSheet(TR_TASKS, 'Линия 29 · ОВР', 'tr-card');
+        trackReading();
+    </script>
+</body>
+</html>
